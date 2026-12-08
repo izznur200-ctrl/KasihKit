@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasih Kit — Set Kesyukuran & Kejutan DIY</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='%23E5B85C'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0B0806;
+      color: #F4EFE6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 50px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      border: 1.5px solid rgba(229, 184, 92, 0.45);
+      border-radius: 24px;
+      padding: 36px 18px 40px;
+      background-color: #140F0B;
+      background-image:
+        radial-gradient(circle at top center, rgba(229, 184, 92, 0.18), transparent 55%),
+        linear-gradient(to bottom, rgba(20, 15, 11, 0.35), rgba(20, 15, 11, 0.8));
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    .firefly {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #F3D078;
+      border-radius: 50%;
+      box-shadow: 0 0 10px 2px rgba(243, 208, 120, 0.75);
+      opacity: 0;
+      pointer-events: none;
+      animation: floatLight 8s infinite ease-in-out;
+    }
+    @keyframes floatLight {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      30% { opacity: 0.85; }
+      70% { opacity: 0.6; }
+      100% { transform: translateY(-180px) scale(1.2); opacity: 0; }
+    }
+    .petal {
+      position: fixed;
+      top: -30px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fallPetal linear forwards;
+    }
+    @keyframes fallPetal {
+      0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(18px); opacity: 0.95; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(-15px); opacity: 0; }
+    }
+    .header { text-align: center; margin-bottom: 20px; position: relative; z-index: 2; }
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      color: #E5B85C;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border: 1px solid rgba(229, 184, 92, 0.35);
+      border-radius: 20px;
+      margin-bottom: 10px;
+      background: rgba(229, 184, 92, 0.08);
+    }
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: #F3D078;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 15px rgba(229, 184, 92, 0.25);
+    }
+    .header p { font-size: 0.84rem; color: #C9BFA9; }
+    .mission-sub { font-size: 0.78rem; color: #E5B85C; margin-top: 8px; font-style: italic; }
+    .quote-box {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(20, 15, 11, 0.45));
+      border-left: 3px solid #E5B85C;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 18px 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: #EFE7D6;
+      font-style: italic;
+      position: relative;
+      z-index: 2;
+    }
+    .tips-box {
+      background: rgba(255, 248, 235, 0.05);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 16px;
+      padding: 15px;
+      margin-top: 10px;
+      position: relative;
+      z-index: 2;
+      font-size: 0.77rem;
+      color: #D5CCB8;
+    }
+    .tips-box .tips-lead { font-weight: 700; color: #F4EFE6; margin-bottom: 10px; }
+    .tips-box h3 { font-size: 0.86rem; color: #F3D078; margin: 10px 0 4px; }
+    .tips-box p { margin-bottom: 6px; line-height: 1.5; }
+    .tips-box .tips-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.25);
+      color: #C9BFA9;
+      margin-bottom: 0;
+    }
+    .section-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: #D4AF37;
+      text-transform: uppercase;
+      margin: 22px 0 10px 4px;
+      position: relative;
+      z-index: 2;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; z-index: 2; }
+    .grid-card {
+      background: rgba(255, 248, 235, 0.05);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 16px;
+      padding: 15px 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .grid-card:hover, .grid-card:active { transform: translateY(-2px); background: rgba(212, 175, 55, 0.14); border-color: #E5B85C; }
+    .grid-card .g-icon { font-size: 1.6rem; margin-bottom: 8px; }
+    .grid-card h3 { font-size: 0.8rem; font-weight: 700; color: #F4EFE6; margin-bottom: 4px; line-height: 1.3; }
+    .grid-card p { font-size: 0.72rem; color: #C9BFA9; line-height: 1.35; }
+    .card {
+      background: rgba(255, 248, 235, 0.05);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      position: relative;
+      z-index: 2;
+    }
+    .card:hover, .card:active { transform: translateY(-2px); background: rgba(212, 175, 55, 0.14); border-color: #E5B85C; }
+    .card-icon { font-size: 1.45rem; min-width: 32px; text-align: center; }
+    .card-content h3 { font-size: 0.88rem; font-weight: 700; color: #F4EFE6; margin-bottom: 2px; }
+    .card-content p { font-size: 0.77rem; color: #C9BFA9; line-height: 1.35; }
+    .gift-cta {
+      margin-top: 24px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.14), rgba(20, 15, 11, 0.65));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .gift-cta h4 { font-family: 'Playfair Display', serif; color: #F3D078; font-size: 1.1rem; margin-bottom: 6px; }
+    .gift-cta p { font-size: 0.8rem; color: #D5CCB8; margin-bottom: 14px; }
+    .trigger-btn {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #E5B85C, #C89B3C);
+      color: #140F0B;
+      border: none;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .footer { text-align: center; margin-top: 22px; font-size: 0.73rem; color: #8C806E; position: relative; z-index: 2; }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(10, 7, 5, 0.92);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px;
+      z-index: 999;
+      overflow-y: auto;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #1B130E;
+      border: 1.5px solid #E5B85C;
+      border-radius: 20px;
+      padding: 22px 18px;
+      max-width: 400px;
+      width: 100%;
+      color: #F4EFE6;
+      margin: auto;
+    }
+    .modal-box h2 { font-family: 'Playfair Display', serif; color: #F3D078; font-size: 1.18rem; margin-bottom: 10px; }
+    .modal-body { font-size: 0.84rem; color: #EAE2D3; margin-bottom: 14px; white-space: pre-line; line-height: 1.65; transition: opacity 0.25s ease; }
+    .pantun-box {
+      background: rgba(212, 175, 55, 0.1);
+      border-left: 2px solid #E5B85C;
+      padding: 12px;
+      border-radius: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.84rem;
+      color: #F3D078;
+      font-style: italic;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+    .modal-actions { display: flex; gap: 12px; }
+    .shuffle-modal-btn {
+      flex: 1.3;
+      padding: 12px 10px;
+      background: rgba(229, 184, 92, 0.18);
+      border: 1.5px solid #E5B85C;
+      color: #F3D078;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .shuffle-modal-btn:active { background: #E5B85C; color: #140F0B; }
+    .close-btn {
+      flex: 1;
+      padding: 12px 10px;
+      background: rgba(245, 235, 220, 0.08);
+      color: #EAE2D3;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    .kit-list { list-style: none; background: rgba(255, 255, 255, 0.04); border-radius: 12px; padding: 11px 13px; margin: 12px 0; font-size: 0.78rem; color: #EAE2D3; }
+    .kit-list li { margin-bottom: 5px; }
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      background: rgba(10, 7, 5, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 9px;
+      color: #F4EFE6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      margin-bottom: 9px;
+      outline: none;
+    }
+    .form-input:focus { border-color: #E5B85C; }
+    .primary-btn { width: 100%; padding: 12px; background: #E5B85C; color: #140F0B; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.85rem; margin-bottom: 8px; }
+    .primary-btn:disabled { opacity: 0.7; cursor: wait; }
+    .close-order-btn { width: 100%; padding: 9px; background: rgba(245, 235, 220, 0.08); color: #EAE2D3; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="firefly" style="left: 15%; top: 35%; animation-delay: 0s;"></div>
+    <div class="firefly" style="left: 82%; top: 28%; animation-delay: 2s;"></div>
+    <div class="firefly" style="left: 25%; top: 75%; animation-delay: 4s;"></div>
+    <div class="firefly" style="left: 72%; top: 65%; animation-delay: 1.5s;"></div>
+
+    <div class="header">
+      <div class="brand-tag">KASIH KIT</div>
+      <h1>Ruang Aliran Sanubari ✨</h1>
+      <p>Set Kesyukuran, Doa & Kejutan DIY</p>
+      <div class="mission-sub">"Meraikan setiap langkah, ikatan, dan nikmat dipinjamkan nafas."</div>
+    </div>
+
+    <div class="quote-box">
+      "Setiap detik yang bermakna—sama ada pertambahan usia, kejayaan kecil selepas penat berjuang, mahupun ikatan kasih yang masih bertahan—layak disyukuri dengan tenang. Nyalakan cahaya hangat di ruang awak dan raikan momen ni."
+    </div>
+
+    <div class="section-label">✨ Pilih Ruang & Tarik Kad Rasa</div>
+    <div class="grid-2">
+      <div class="grid-card" onclick="openModal('diri')">
+        <div class="g-icon">🌙</div>
+        <h3>RAIKAN DIRI SENDIRI</h3>
+        <p>Kemenangan diri, graduasi, syukur usia & ketenangan</p>
+      </div>
+      <div class="grid-card" onclick="openModal('kita')">
+        <div class="g-icon">💛</div>
+        <h3>RAIKAN KITA</h3>
+        <p>Anniversary, sahabat, pasangan & kenangan bersama</p>
+      </div>
+    </div>
+    <div class="card" onclick="openModal('keluarga')">
+      <div class="card-icon">🏡</div>
+      <div class="card-content">
+        <h3>MERAIKAN INSAN TERSAYANG</h3>
+        <p>Mak, Ayah & Keluarga — Menghargai akar kasih kita</p>
+      </div>
+    </div>
+
+    <div class="section-label">🎈 1 Kotak, 3 Momen</div>
+    <div class="tips-box">
+      <p class="tips-lead">Satu kotak, boleh raikan lebih dari sekali.</p>
+      <h3>🎂 Hari Jadi</h3>
+      <p>Huruf Happy Birthday, mahkota, 20 belon metalik, 5 belon confetti</p>
+      <h3>💛 Anniversary</h3>
+      <p>3 foil hati, 10 belon metalik</p>
+      <h3>🎓 Syukur / Graduasi</h3>
+      <p>2 foil bintang, 10 belon metalik</p>
+      <p class="tips-note">Lampu 3m dikongsi untuk semua momen. Tiup ikut momen sahaja, simpan yang lain untuk kemudian. Belon foil boleh dikempiskan pelan-pelan guna straw dan diguna semula.</p>
+    </div>
+
+    <div class="gift-cta">
+      <h4>🎁 Bawa Pulang Suasana Kesyukuran Ini</h4>
+      <p>Satu set lengkap yang mudah disesuaikan untuk pelbagai sambutan istimewa di ruang pilihan awak.</p>
+      <button type="button" class="trigger-btn" onclick="openOrderModal()">Lihat Set Kasih Kit ✨</button>
+    </div>
+
+    <div class="footer">© Kasih Kit — Ruang Aliran Sanubari</div>
+  </div>
+
+  <!-- MODAL 1: KAD MOTIVASI -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2 id="modalTitle">Tajuk</h2>
+      <div class="modal-body" id="modalBody">Isi</div>
+      <div class="pantun-box" id="modalPantun">Pantun</div>
+      <div class="modal-actions">
+        <button type="button" class="shuffle-modal-btn" id="shuffleBtn" onclick="shuffleCategoryQuote()">✨ Tarik Lagi</button>
+        <button type="button" class="close-btn" onclick="closeModal()">Tutup Ruang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BORANG TEMPAHAN SET LENGKAP -->
+  <div class="modal-overlay" id="orderModalOverlay" onclick="closeOrderModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div id="batchBadge" style="display:inline-block; font-size:0.68rem; font-weight:800; padding:3px 10px; border-radius:6px; letter-spacing:1px; margin-bottom:8px;">
+        ✨ SET LENGKAP KASIH KIT (LED 3M)
+      </div>
+      <h2>🎁 Set Kejutan Kasih Kit</h2>
+
+      <ul class="kit-list">
+        <li>✨ <b>Lampu Fairy Lights 3 Meter</b> (Warm White)</li>
+        <li>🎈 <b>Belon Emas, Perak, Confetti & Foil</b></li>
+        <li>🛠️ <b>Pam Tangan, Glue Dots, Alat Ikat & Reben</b></li>
+        <li>💌 <b>Kad QR Eksklusif Ruang Sanubari</b></li>
+      </ul>
+
+      <div id="formInputsWrapper">
+        <input type="text" id="custName" class="form-input" placeholder="Nama Penuh Penerima *">
+        <input type="tel" id="custPhone" class="form-input" placeholder="No. Telefon (Contoh: 012-3456789) *">
+        <textarea id="custAddress" class="form-input" rows="2" placeholder="Alamat Penuh & Poskod *"></textarea>
+      </div>
+
+      <button type="button" id="submitOrderBtn" class="primary-btn" onclick="sendToWhatsApp()">Tempah Sekarang di WhatsApp ✨</button>
+      <button type="button" class="close-order-btn" onclick="closeOrderModal()">Kembali Baca Kad</button>
+    </div>
+  </div>
+
+  <script>
+    // ⚠️ 1. Tukar nombor WhatsApp penjual di sini (60 + nombor tanpa '+')
+    const SELLER_WHATSAPP = "601139517845";
+
+    // ⚠️ 2. Tampal Web App URL Google Apps Script di sini
+    const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/TAMPAL_ID_SCRIPT_AWAK_DI_SINI/exec";
+
+    const BATCH_PENUH = false;
+    let currentCategory = "";
+    let lastIndex = -1;
+
+    function triggerBungaRampai() {
+      const items = ['🌸', '🌼', '🍃', '✨', '💛'];
+      for (let i = 0; i < 25; i++) {
+        const el = document.createElement('div');
+        el.className = 'petal';
+        el.innerText = items[Math.floor(Math.random() * items.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (Math.random() * 10 + 13) + 'px';
+        el.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+        el.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5500);
+      }
+    }
+
+    const contentData = {
+      diri: {
+        title: "🌙 Meraikan Diri Sendiri",
+        quotes: [
+          "Tak mengapa kalau detik istimewa awak disambut dalam suasana tenang tanpa sorakan ramai, sebab Tuhan sentiasa nampak setiap langkah kecil yang awak usahakan.\n\nHari ni bukan tentang siapa yang paling riuh meraikan, tapi tanda syukur sebab awak masih berdiri teguh dan menang lawan ujian dalam diam.",
+          "Macam orang dulu-dulu meraikan nikmat hidup dengan doa kesyukuran—hari ni, jangan tunggu orang lain bagi ruang.\n\nNyalakan cahaya lampu hangat kat sudut bilik awak, hargai penat lelah selama ni, dan raikan pencapaian diri sendiri dengan penuh rasa syukur.",
+          "Penat kejar garis masa sampai terlupa hargai diri sendiri? Berhenti sekejap daripada bandingkan perjalanan awak dengan sesiapa.\n\nSetiap bunga mekar pada musimnya sendiri, dan hari ni cukup untuk awak cakap: Alhamdulillah, aku dah bertahan sejauh ni dengan hebat."
+        ],
+        pantun: "Bunga melati kembang berseri,\nHarum semerbak di waktu pagi;\nSyukuri nikmat dipinjamkan diri,\nMoga langkahmu sentiasa diberkati."
+      },
+      kita: {
+        title: "💛 Meraikan Kita",
+        quotes: [
+          "Setiap pertemuan yang baik adalah rezeki yang sangat bernilai. Dalam dunia yang serba pantas ni, ada pasangan atau kawan yang sudi faham tanpa menghakimi adalah anugerah yang mahal.\n\nHargailah ikatan ni selagi masih depan mata.",
+          "Menggembirakan hati orang yang kita sayang adalah antara amalan paling manis dalam hidup.\n\nTak perlu tunggu majlis yang terlalu besar—sekadar kejutan kecil dengan cahaya lampu hangat dan doa tulus dah cukup buat seseorang rasa sangat dihargai.",
+          "Cinta dan persahabatan yang paling tenang bukanlah yang paling riuh ditunjuk pada orang, tapi yang saling mendoakan kebaikan dalam diam.\n\nSemoga setiap kenangan yang dibina bersama sentiasa dijaga dalam rahmat dan kebahagiaan."
+        ],
+        pantun: "Sirih junjung adat Melayu,\nTanda ingatan tulus di hati;\nKasih bertaut kerana Yang Satu,\nMoga bahagia kekal abadi."
+      },
+      keluarga: {
+        title: "🏡 Meraikan Insan Tersayang",
+        quotes: [
+          "Sibuk kejar rezeki dan urusan harian selalu buat kita lupa yang mak dan ayah juga makin meniti usia.\n\nHari ni, luangkan masa dengan mereka walau sekejap—sebab suara dan doa merekalah yang selama ni jadi perisai perjalanan hidup awak.",
+          "Dalam setiap pencapaian dan pertambahan usia kita, tersimpan pengorbanan seorang ibu yang pernah bertarung nyawa dan seorang ayah yang menahan lelah tanpa keluh.\n\nHadiahkanlah doa keampunan dan perhatian tulus buat insan yang paling banyak memberi tanpa minta balasan.",
+          "Keluarga memang tak pernah sempurna, dan ada rasa yang susah nak diluahkan dengan kata-kata.\n\nTapi ketenangan jiwa tu bermula bila kita pilih untuk terima mereka dengan penuh sabar, maaf, dan doa yang tak pernah putus."
+        ],
+        pantun: "Pulut kuning santannya pekat,\nDihidang mesra di hujung minggu;\nDoa ibu pembawa berkat,\nKasih ayah sepanjang waktu."
+      }
+    };
+
+    function openModal(key) {
+      currentCategory = key;
+      const data = contentData[key];
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalPantun').innerText = data.pantun;
+
+      const shuffleBtn = document.getElementById('shuffleBtn');
+      if (data.quotes.length > 1) {
+        shuffleBtn.style.display = 'block';
+        let randIdx = Math.floor(Math.random() * data.quotes.length);
+        lastIndex = randIdx;
+        document.getElementById('modalBody').innerText = data.quotes[randIdx];
+      } else {
+        shuffleBtn.style.display = 'none';
+        document.getElementById('modalBody').innerText = data.quotes[0];
+      }
+      document.body.style.overflow = 'hidden';
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function shuffleCategoryQuote() {
+      const data = contentData[currentCategory];
+      if (!data || data.quotes.length <= 1) return;
+      const bodyEl = document.getElementById('modalBody');
+      bodyEl.style.opacity = 0;
+      setTimeout(() => {
+        let newIdx;
+        do { newIdx = Math.floor(Math.random() * data.quotes.length); } while (newIdx === lastIndex);
+        lastIndex = newIdx;
+        bodyEl.innerText = data.quotes[newIdx];
+        bodyEl.style.opacity = 1;
+      }, 220);
+    }
+
+    function closeModal() {
+      document.body.style.overflow = 'auto';
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    function syncOrderModalState() {
+      const btn = document.getElementById('submitOrderBtn');
+      const badge = document.getElementById('batchBadge');
+      const formWrapper = document.getElementById('formInputsWrapper');
+
+      if (BATCH_PENUH) {
+        badge.innerText = "🔒 SLOT BATCH PENUH";
+        badge.style.background = "#555";
+        badge.style.color = "#DDD";
+        formWrapper.style.display = "none";
+        btn.disabled = true;
+        btn.innerText = "Slot Telah Penuh — Nantikan Batch Seterusnya ✨";
+        btn.style.background = "#4A453E";
+        btn.style.color = "#9E9689";
+        btn.style.cursor = "not-allowed";
+      } else {
+        badge.innerText = "✨ SET LENGKAP KASIH KIT (LED 3M)";
+        badge.style.background = "#E5B85C";
+        badge.style.color = "#140F0B";
+        formWrapper.style.display = "block";
+        btn.disabled = false;
+        btn.innerText = "Tempah Sekarang di WhatsApp ✨";
+        btn.style.background = "#E5B85C";
+        btn.style.color = "#140F0B";
+        btn.style.cursor = "pointer";
+      }
+    }
+
+    function openOrderModal() {
+      triggerBungaRampai();
+      syncOrderModalState();
+      document.body.style.overflow = 'hidden';
+      document.getElementById('orderModalOverlay').classList.add('active');
+    }
+
+    function closeOrderModal() {
+      document.body.style.overflow = 'auto';
+      document.getElementById('orderModalOverlay').classList.remove('active');
+    }
+
+    async function sendToWhatsApp() {
+      if (BATCH_PENUH) return;
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+
+      if (!name || !phone || !address) {
+        alert("Sila lengkapkan Nama, No. Telefon dan Alamat untuk penghantaran Kasih Kit ya ✨");
+        return;
+      }
+
+      const btn = document.getElementById('submitOrderBtn');
+      btn.disabled = true;
+      btn.innerText = "Merekod tempahan...";
+
+      if (GOOGLE_SHEET_WEBHOOK_URL && !GOOGLE_SHEET_WEBHOOK_URL.includes("TAMPAL_ID_SCRIPT")) {
+        try {
+          await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ name: name, phone: phone, address: address })
+          });
+        } catch (err) {
+          // Teruskan ke WhatsApp walaupun sambungan Sheet perlahan
+        }
+      }
+
+      btn.disabled = false;
+      btn.innerText = "Tempah Sekarang di WhatsApp ✨";
+
+      const message =
+        "*TEMPAHAN KASIH KIT (LED 3M)* ✨\n\n" +
+        "Nama: " + name + "\n" +
+        "No Tel: " + phone + "\n" +
+        "Alamat: " + address;
+
+      window.location.href = "https://wa.me/" + SELLER_WHATSAPP + "?text=" + encodeURIComponent(message);
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeOrderModal();
+      }
+    });
+  </script>
+</body>
+</html>
