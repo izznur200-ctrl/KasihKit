@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kasih Kit — Set Kesyukuran & Kejutan DIY</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='%23E5B85C'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='%23E5B85C'/></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -103,14 +103,23 @@
       backdrop-filter: blur(8px);
       border: 1px solid rgba(212, 175, 55, 0.25);
       border-radius: 16px;
-      padding: 14px 15px;
+      padding: 15px;
       margin-top: 10px;
       position: relative;
       z-index: 2;
+      font-size: 0.77rem;
+      color: #D5CCB8;
     }
-    .tips-box h3 { font-size: 0.86rem; color: #F3D078; margin-bottom: 8px; }
-    .tips-list { list-style: none; font-size: 0.77rem; color: #D5CCB8; }
-    .tips-list li { margin-bottom: 6px; }
+    .tips-box .tips-lead { font-weight: 700; color: #F4EFE6; margin-bottom: 10px; }
+    .tips-box h3 { font-size: 0.86rem; color: #F3D078; margin: 10px 0 4px; }
+    .tips-box p { margin-bottom: 6px; line-height: 1.5; }
+    .tips-box .tips-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.25);
+      color: #C9BFA9;
+      margin-bottom: 0;
+    }
     .section-label {
       font-size: 0.71rem;
       font-weight: 700;
@@ -244,8 +253,7 @@
       cursor: pointer;
       font-size: 0.8rem;
     }
-    .kit-preview-img { width: 100%; border-radius: 12px; border: 1px solid rgba(229, 184, 92, 0.45); margin-bottom: 12px; display: block; }
-    .kit-list { list-style: none; background: rgba(255, 255, 255, 0.04); border-radius: 12px; padding: 11px 13px; margin-bottom: 12px; font-size: 0.78rem; color: #EAE2D3; }
+    .kit-list { list-style: none; background: rgba(255, 255, 255, 0.04); border-radius: 12px; padding: 11px 13px; margin: 12px 0; font-size: 0.78rem; color: #EAE2D3; }
     .kit-list li { margin-bottom: 5px; }
     .form-input {
       width: 100%;
@@ -306,14 +314,14 @@
 
     <div class="section-label">🎈 1 Kotak, 3 Momen</div>
     <div class="tips-box">
-      <ul class="tips-list"><li><b>Satu kotak, boleh raikan lebih dari sekali.</b></li></ul>
+      <p class="tips-lead">Satu kotak, boleh raikan lebih dari sekali.</p>
       <h3>🎂 Hari Jadi</h3>
-      <ul class="tips-list"><li>Huruf Happy Birthday, mahkota, 20 belon metalik, 5 belon confetti</li></ul>
+      <p>Huruf Happy Birthday, mahkota, 20 belon metalik, 5 belon confetti</p>
       <h3>💛 Anniversary</h3>
-      <ul class="tips-list"><li>3 foil hati, 10 belon metalik</li></ul>
+      <p>3 foil hati, 10 belon metalik</p>
       <h3>🎓 Syukur / Graduasi</h3>
-      <ul class="tips-list"><li>2 foil bintang, 10 belon metalik</li></ul>
-      <ul class="tips-list"><li>Lampu 3m dikongsi untuk semua momen. Tiup ikut momen sahaja, simpan yang lain untuk kemudian. Belon foil boleh dikempiskan pelan-pelan guna straw dan diguna semula.</li></ul>
+      <p>2 foil bintang, 10 belon metalik</p>
+      <p class="tips-note">Lampu 3m dikongsi untuk semua momen. Tiup ikut momen sahaja, simpan yang lain untuk kemudian. Belon foil boleh dikempiskan pelan-pelan guna straw dan diguna semula.</p>
     </div>
 
     <div class="gift-cta">
@@ -345,7 +353,6 @@
         ✨ SET LENGKAP KASIH KIT (LED 3M)
       </div>
       <h2>🎁 Set Kejutan Kasih Kit</h2>
-      <img src="kotak-kasih-kit.jpg" alt="Kotak Kasih Kit — set hadiah DIY lengkap" class="kit-preview-img" onerror="this.style.display='none'">
 
       <ul class="kit-list">
         <li>✨ <b>Lampu Fairy Lights 3 Meter</b> (Warm White)</li>
@@ -515,7 +522,6 @@
       btn.disabled = true;
       btn.innerText = "Merekod tempahan...";
 
-      // Hantar rekod ke Google Sheets (jika URL sudah ditampal)
       if (GOOGLE_SHEET_WEBHOOK_URL && !GOOGLE_SHEET_WEBHOOK_URL.includes("TAMPAL_ID_SCRIPT")) {
         try {
           await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
@@ -538,7 +544,7 @@
         "No Tel: " + phone + "\n" +
         "Alamat: " + address;
 
-      window.open("https://wa.me/" + SELLER_WHATSAPP + "?text=" + encodeURIComponent(message), '_blank');
+      window.location.href = "https://wa.me/" + SELLER_WHATSAPP + "?text=" + encodeURIComponent(message);
     }
 
     document.addEventListener('keydown', function (e) {
