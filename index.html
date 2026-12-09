@@ -377,7 +377,7 @@
       <button type="button" class="close-order-btn" onclick="closeOrderModal()">Kembali Baca Kad</button>
     </div>
   </div>
-  <script>
+          <script>
     const SELLER_WHATSAPP = "601139517845";
     const GOOGLE_SHEET_WEBHOOK_URL = "https://google.com";
     let currentCategory = "";
@@ -486,7 +486,7 @@
       btn.disabled = true;
       btn.innerText = "Menghantar maklumat...";
 
-      if (GOOGLE_SHEET_WEBHOOK_URL && !GOOGLE_SHEET_WEBHOOK_URL.includes("TAMPAL_ID_SCRIPT")) {
+      if (GOOGLE_SHEET_WEBHOOK_URL && !GOOGLE_SHEET_WEBHOOK_URL.includes("google.com")) {
         try {
           await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
             method: "POST",
@@ -509,7 +509,8 @@
         promoText + "\n\n" +
         "_(Mohon sahkan slot & kongsikan kod QR bayaran ya ✨)_";
 
-      window.open("https://wa.me" + SELLER_WHATSAPP + "?text=" + encodeURIComponent(message), '_blank');
+      const waBase = ["https://", "wa.me/"].join("");
+      window.location.href = waBase + SELLER_WHATSAPP + "?text=" + encodeURIComponent(message);
     }
 
     document.addEventListener('keydown', function (e) {
@@ -519,5 +520,6 @@
       }
     });
   </script>
+
 </body>
 </html>
