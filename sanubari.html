@@ -754,6 +754,7 @@
     }
 
     function bukaWatikahDariUrl() {
+        function bukaWatikahDariUrl() {
       const w = new URLSearchParams(window.location.search).get('watikah');
       if (!w) return;
       try {
@@ -764,6 +765,7 @@
         const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
         const dec = JSON.parse(new TextDecoder().decode(bytes));
 
+        document.getElementById('mainContainer').style.display = 'none';
         document.getElementById('sealedSenderTitle').innerText = "Ada Kiriman Dari " + dec.s;
         document.getElementById('recipientTitle').innerText = "💌 Kiriman Dari " + dec.s;
         document.getElementById('recipientMessage').innerText = dec.m;
@@ -771,7 +773,8 @@
       } catch (e) {
         alert("Ralat buka watikah: " + e.message);
       }
-    }
+        }
+      
 
     window.addEventListener('DOMContentLoaded', () => {
       const h = new Date().getHours();
