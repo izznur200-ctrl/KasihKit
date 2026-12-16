@@ -11,42 +11,34 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #0B0806;
-      color: #F4EFE6;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      padding: 20px 14px 50px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      font-size: 16px;
+      background-color: #0B0806; color: #F4EFE6; font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px 50px;
+      line-height: 1.6; overflow-x: hidden; font-size: 16px;
     }
     .container {
-      width: 100%;
-      max-width: 440px;
-      border: 1.5px solid rgba(229, 184, 92, 0.45);
-      border-radius: 24px;
-      padding: 36px 18px 40px;
-      background-color: #140F0B;
-      background-image:
-        radial-gradient(circle at top center, rgba(229, 184, 92, 0.2), transparent 55%),
+      width: 100%; max-width: 460px; border: 1.5px solid rgba(229, 184, 92, 0.45); border-radius: 24px;
+      padding: 36px 18px 40px; background-color: #140F0B;
+      background-image: radial-gradient(circle at top center, rgba(229, 184, 92, 0.2), transparent 55%),
         linear-gradient(to bottom, rgba(20, 15, 11, 0.35), rgba(20, 15, 11, 0.85));
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.9);
-      position: relative;
-      overflow: hidden;
-      transition: box-shadow 0.8s ease;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.9); position: relative; overflow: hidden;
+      transition: box-shadow 1s ease, border-color 1s ease;
     }
-    .container.lit-mode { box-shadow: 0 0 60px rgba(229, 184, 92, 0.35), 0 18px 50px rgba(0, 0, 0, 0.9); }
+    @media (min-width: 720px) {
+      .container { max-width: 640px; padding: 44px 32px 48px; }
+    }
+    .container.lit-mode {
+      border-color: rgba(243, 208, 120, 0.85);
+      box-shadow: 0 0 70px rgba(229, 184, 92, 0.38), inset 0 0 40px rgba(229, 184, 92, 0.12);
+    }
     .firefly {
       position: absolute; width: 4px; height: 4px; background: #F3D078; border-radius: 50%;
-      box-shadow: 0 0 10px 2px rgba(243, 208, 120, 0.75); opacity: 0; pointer-events: none;
+      box-shadow: 0 0 12px 3px rgba(243, 208, 120, 0.8); opacity: 0; pointer-events: none;
       animation: floatLight 8s infinite ease-in-out;
     }
     @keyframes floatLight {
       0% { transform: translateY(0) scale(0.8); opacity: 0; }
-      30% { opacity: 0.85; } 70% { opacity: 0.6; }
-      100% { transform: translateY(-180px) scale(1.2); opacity: 0; }
+      30% { opacity: 0.9; } 70% { opacity: 0.65; }
+      100% { transform: translateY(-200px) scale(1.3); opacity: 0; }
     }
     .petal { position: fixed; top: -30px; pointer-events: none; z-index: 9999; animation: fallPetal linear forwards; }
     @keyframes fallPetal {
@@ -54,19 +46,26 @@
       50% { transform: translateY(50vh) rotate(180deg) translateX(18px); opacity: 0.95; }
       100% { transform: translateY(105vh) rotate(360deg) translateX(-15px); opacity: 0; }
     }
-    .header { text-align: center; margin-bottom: 20px; position: relative; z-index: 2; }
+    .header { text-align: center; margin-bottom: 18px; position: relative; z-index: 2; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .brand-tag {
-      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; color: #E5B85C;
+      display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px; color: #E5B85C;
       text-transform: uppercase; padding: 4px 12px; border: 1px solid rgba(229, 184, 92, 0.4);
-      border-radius: 20px; margin-bottom: 10px; background: rgba(229, 184, 92, 0.1);
+      border-radius: 20px; background: rgba(229, 184, 92, 0.1);
     }
-    .header h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: #F3D078; margin-bottom: 6px; text-shadow: 0 2px 15px rgba(229, 184, 92, 0.25); }
-    .header p { font-size: 0.95rem; color: #C9BFA9; }
-    .section-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 1.8px; color: #D4AF37; text-transform: uppercase; margin: 22px 0 10px 4px; position: relative; z-index: 2; }
-    .section-sub { font-size: 0.88rem; color: #B7AC96; margin: -4px 4px 10px; position: relative; z-index: 2; line-height: 1.65; }
+    .sound-btn {
+      background: rgba(229, 184, 92, 0.14); border: 1px solid rgba(229, 184, 92, 0.45);
+      color: #F3D078; padding: 5px 11px; border-radius: 20px; font-size: 0.75rem;
+      font-weight: 700; cursor: pointer; transition: all 0.25s ease;
+    }
+    .sound-btn.playing { background: #E5B85C; color: #140F0B; box-shadow: 0 0 15px rgba(229, 184, 92, 0.5); }
+    .header h1 { font-family: 'Playfair Display', serif; font-size: 1.95rem; color: #F3D078; margin-bottom: 6px; text-shadow: 0 2px 15px rgba(229, 184, 92, 0.25); }
+    .header p { font-size: 0.92rem; color: #C9BFA9; }
+    .section-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 1.8px; color: #D4AF37; text-transform: uppercase; margin: 24px 0 10px 4px; position: relative; z-index: 2; }
+    .section-sub { font-size: 0.88rem; color: #B7AC96; margin: -4px 4px 12px; position: relative; z-index: 2; line-height: 1.65; }
     .pelita-box {
-      background: linear-gradient(145deg, rgba(229, 184, 92, 0.12), rgba(20, 15, 11, 0.7));
-      border: 1px solid rgba(229, 184, 92, 0.4); border-radius: 20px; padding: 20px 16px;
+      background: linear-gradient(145deg, rgba(229, 184, 92, 0.14), rgba(20, 15, 11, 0.75));
+      border: 1px solid rgba(229, 184, 92, 0.45); border-radius: 20px; padding: 20px 16px;
       text-align: center; margin: 14px 0 18px; position: relative; z-index: 2;
     }
     .pelita-stage {
@@ -74,12 +73,12 @@
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end; user-select: none;
     }
     .flame-glow {
-      position: absolute; top: 5px; width: 65px; height: 65px;
-      background: radial-gradient(circle, rgba(255, 200, 80, 0.65) 0%, rgba(229, 184, 92, 0) 70%);
+      position: absolute; top: 5px; width: 70px; height: 70px;
+      background: radial-gradient(circle, rgba(255, 200, 80, 0.7) 0%, rgba(229, 184, 92, 0) 70%);
       border-radius: 50%; opacity: 0; transition: opacity 0.6s ease; pointer-events: none;
     }
     .pelita-stage.lit .flame-glow { opacity: 1; animation: pulseGlow 2s infinite alternate; }
-    @keyframes pulseGlow { from { transform: scale(0.95); opacity: 0.8; } to { transform: scale(1.15); opacity: 1; } }
+    @keyframes pulseGlow { from { transform: scale(0.95); opacity: 0.8; } to { transform: scale(1.2); opacity: 1; } }
     .flame {
       width: 16px; height: 26px;
       background: radial-gradient(circle at 50% 80%, #FFF7D6 10%, #FFB703 55%, #FB8500 95%);
@@ -95,7 +94,7 @@
     .pelita-hint { font-size: 0.88rem; color: #C9BFA9; line-height: 1.6; }
     .pelita-blessing { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(229, 184, 92, 0.35); animation: fadeIn 0.8s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .blessing-text { font-size: 0.9rem; color: #F4EFE6; line-height: 1.6; font-style: italic; }
+    .blessing-text { font-size: 0.92rem; color: #F4EFE6; line-height: 1.6; font-style: italic; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; z-index: 2; }
     .grid-card {
       background: rgba(255, 248, 235, 0.05); backdrop-filter: blur(8px); border: 1px solid rgba(212, 175, 55, 0.25);
@@ -126,7 +125,6 @@
     }
     .footer { text-align: center; margin-top: 22px; font-size: 0.8rem; color: #8C806E; position: relative; z-index: 2; line-height: 1.7; }
     .back-link { color: #E5B85C; text-decoration: none; display: inline-block; margin-top: 8px; font-size: 0.8rem; }
-    .back-link:hover { text-decoration: underline; }
     .modal-overlay {
       display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 7, 5, 0.92);
       backdrop-filter: blur(8px); justify-content: center; align-items: flex-start; padding: 24px 16px; z-index: 999; overflow-y: auto;
@@ -134,7 +132,7 @@
     .modal-overlay.active { display: flex; }
     .modal-box {
       background: #1B130E; border: 1.5px solid #E5B85C; border-radius: 20px; padding: 22px 18px;
-      max-width: 400px; width: 100%; color: #F4EFE6; margin: auto;
+      max-width: 420px; width: 100%; color: #F4EFE6; margin: auto;
     }
     .modal-box h2 { font-family: 'Playfair Display', serif; color: #F3D078; font-size: 1.25rem; margin-bottom: 12px; }
     .modal-body { font-size: 0.92rem; color: #EAE2D3; margin-bottom: 14px; white-space: pre-line; line-height: 1.7; transition: opacity 0.25s ease; }
@@ -152,7 +150,6 @@
       flex: 1.3; padding: 12px 10px; background: rgba(229, 184, 92, 0.18); border: 1.5px solid #E5B85C;
       color: #F3D078; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
     }
-    .shuffle-modal-btn:active { background: #E5B85C; color: #140F0B; }
     .close-btn {
       flex: 1; padding: 12px 10px; background: rgba(245, 235, 220, 0.08); color: #EAE2D3;
       border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
@@ -166,20 +163,20 @@
     <div class="firefly" style="left: 25%; top: 75%; animation-delay: 4s;"></div>
     <div class="firefly" style="left: 72%; top: 65%; animation-delay: 1.5s;"></div>
 
-    <!-- HEADER -->
     <div class="header">
-      <div class="brand-tag">RUANG EKSKLUSIF SANUBARI</div>
+      <div class="top-bar">
+        <div class="brand-tag">RUANG EKSKLUSIF SANUBARI</div>
+        <button type="button" class="sound-btn" id="soundToggleBtn" onclick="toggleAmbientAudio()">🎵 Alunan Tenang</button>
+      </div>
       <h1>Selamat Datang ke Sanubari ✨</h1>
-      <p>Terima kasih kerana memilih Kasih Kit. Mari kita mula.</p>
+      <p id="timeGreeting">Terima kasih kerana memilih Kasih Kit. Mari kita mula.</p>
     </div>
 
-    <!-- JAMBATAN 3 SAMBUTAN -->
-    <div class="section-sub" style="text-align: center; margin-bottom: 20px; padding: 10px; background: rgba(229, 184, 92, 0.1); border-radius: 12px; border: 1px dashed rgba(229, 184, 92, 0.4);">
-      <span style="color: #F3D078; font-weight: 700; display: block; margin-bottom: 4px;">🎈 1 Kotak, 3 Sambutan</span>
-      Kotak ni boleh raikan <b>Sambutan Hari Jadi</b>, <b> Raja Sehari &amp; Kasih</b>, atau <b> Kejayaan &amp; Syukur</b>. Pilih sambutan awak hari ni, pasang belon, dan nikmati ruang doa di bawah.
+    <div class="section-sub" style="text-align: center; margin-bottom: 20px; padding: 12px; background: rgba(229, 184, 92, 0.1); border-radius: 14px; border: 1px dashed rgba(229, 184, 92, 0.4);">
+      <span style="color: #F3D078; font-weight: 700; display: block; margin-bottom: 4px;">✨ 1 Set Lengkap, Pelbagai Suasana</span>
+      Sesuai untuk kejutan <b>Hari Jadi</b>, <b>Raja Sehari &amp; Kasih</b>, atau <b>Kejayaan &amp; Syukur</b>. Pasang belon &amp; lampu hangat, kemudian nikmati ruang doa di bawah.
     </div>
 
-    <!-- SECTION 1: PANDUAN PRAKTIKAL -->
     <div class="section-label">🛠️ Mula Di Sini</div>
     <div class="section-sub">Rujuk panduan ni dulu sebelum mula meniup belon dan memasang lampu.</div>
     <div class="grid-2">
@@ -198,11 +195,10 @@
       <div class="card-icon">📦</div>
       <div class="card-content">
         <h3>SENARAI KANDUNGAN KOTAK</h3>
-        <p>Pecahan belon &amp; aksesori ikut 3 sambutan</p>
+        <p>Semak kelengkapan penuh belon, lampu &amp; aksesori</p>
       </div>
     </div>
 
-    <!-- SECTION 2: RUANG SAMBUTAN & SYUKUR -->
     <div class="section-label">✨ Pilih Sambutan Awak</div>
     <div class="section-sub">Pilih ruang sambutan yang paling dekat dengan hati awak hari ni, dan tarik naskhah doa penuh.</div>
     <div class="grid-2">
@@ -213,7 +209,7 @@
       </div>
       <div class="grid-card" onclick="openModal('raja_kasih')">
         <div class="g-icon">👑</div>
-        <h3>SAMBUTAN RAJA SEHARI &amp; KASIH</h3>
+        <h3>RAJA SEHARI &amp; KASIH</h3>
         <p>Raikan kita. Pasangan, anniversary &amp; ikatan cinta.</p>
       </div>
     </div>
@@ -225,7 +221,6 @@
       </div>
     </div>
 
-    <!-- SECTION 3: CERMIN HATI -->
     <div class="section-label">🦋 Kalau Hati Berat</div>
     <div class="section-sub">
       ⚠️ Kad ni bukan jawapan — ia cuma cermin. Kalau rasa berat, berhenti je. Awak boleh datang balik bila hati lebih ringan. 🤍
@@ -250,9 +245,7 @@
         </svg>
       </div>
       <div class="pelita-title" id="pelitaTitle">🕯️ Cahaya Sanubari</div>
-      <div class="pelita-hint" id="pelitaHint">
-        Klik bila hati sedia. Tarik nafas. Tutup mata sekejap. 🤍
-      </div>
+      <div class="pelita-hint" id="pelitaHint">Klik bila hati sedia. Tarik nafas. Tutup mata sekejap. 🤍</div>
       <div class="pelita-blessing" id="pelitaBlessing">
         <div class="blessing-text" id="blessingText">"Awak tak perlu selesaikan semuanya hari ni. Rehat sekejap je pun cukup."</div>
       </div>
@@ -278,7 +271,6 @@
       </div>
     </div>
 
-    <!-- SECTION 4: KAPSUL MASA & WATIKAH -->
     <div class="section-label">🕯️ Simpan &amp; Kongsi</div>
     <div class="section-sub">Simpan doa ke tarikh hadapan atau kirim pautan watikah rahsia.</div>
     <div class="card" onclick="openLetterModal()">
@@ -289,7 +281,6 @@
       </div>
     </div>
 
-    <!-- REFERRAL & FOOTER -->
     <div class="referral-box">
       <p>Nak kongsikan ruang tenang ni atau hadiahkan Kasih Kit buat insan tersayang?</p>
       <button type="button" class="copy-ref-btn" id="copyRefBtn" onclick="copyReferralLink()">📋 Salin Pautan Kasih Kit</button>
@@ -300,7 +291,7 @@
       <br>
       <a href="index.html" class="back-link">← Kembali ke Laman Utama Kasih Kit</a>
     </div>
-  </div> 
+  </div>
   <!-- MODAL 1: PANDUAN & NASKHAH -->
   <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
@@ -358,8 +349,10 @@
         <p id="modeDesc" style="font-size:0.85rem; color:#C9BFA9; margin-bottom:10px;">
           Kunci doa &amp; harapan awak hari ini. Ia tak boleh dibuka di skrin sampai tarikh matang tiba!
         </p>
-
+        
         <input type="text" id="senderNameInput" class="letter-input" placeholder="Nama awak / Gelaran (Contoh: Dari Si Dia ✨)" style="display:none;">
+        <input type="tel" id="recipientPhoneInput" class="letter-input" placeholder="No. WhatsApp Penerima (Contoh: 0123456789) — Optional" style="display:none;">
+
         <textarea id="letterInput" rows="4" class="letter-input" placeholder="Tulis luahan syukur &amp; doa awak kat sini..."></textarea>
 
         <div id="datePickerGroup">
@@ -380,36 +373,158 @@
     </div>
   </div>
 
-  <!-- MODAL 3: PAPARAN WATIKAH UNTUK PENERIMA -->
+  <!-- MODAL 3: SAMPUL & PAPARAN WATIKAH UNTUK PENERIMA -->
   <div class="modal-overlay" id="recipientModalOverlay">
     <div class="modal-box" style="text-align:center;">
-      <div style="font-size:0.75rem; letter-spacing:2px; color:#E5B85C; font-weight:700; margin-bottom:6px;">WATIKAH ISTIMEWA UNTUK AWAK</div>
-      <h2 id="recipientTitle">💌 Kiriman Dari Insan Tersayang</h2>
-      <div style="background:rgba(212,175,55,0.12); border-left:3px solid #E5B85C; padding:16px; border-radius:12px; margin:14px 0; text-align:left;">
-        <div id="recipientMessage" style="font-family:'Playfair Display', serif; font-size:0.95rem; color:#F4EFE6; white-space:pre-line; line-height:1.75; font-style:italic;"></div>
+      <!-- PAPARAN A: SAMPUL TERTUTUP (SASPEN) -->
+      <div id="sealedEnvelopeView" style="padding: 16px 6px;">
+        <div style="font-size: 3.2rem; margin-bottom: 10px; animation: pulseGlow 2s infinite alternate;">💌</div>
+        <div style="font-size: 0.72rem; letter-spacing: 2.5px; color: #E5B85C; font-weight: 700; margin-bottom: 6px;">WATIKAH RAHSIA SANUBARI</div>
+        <h2 id="sealedSenderTitle" style="margin-bottom: 8px;">Ada Kiriman Untuk Awak</h2>
+        <p style="font-size: 0.88rem; color: #C9BFA9; margin-bottom: 20px; line-height: 1.6;">
+          Seseorang telah menitipkan doa &amp; bingkisan kata khas buat awak melalui <b>Kasih Kit</b>.
+        </p>
+        <button type="button" onclick="unsealWatikah()" class="copy-ref-btn" style="padding: 14px; font-size: 0.95rem;">
+          ✨ Buka Sampul Watikah
+        </button>
       </div>
-      <p style="font-size:0.8rem; color:#C9BFA9; margin-bottom:12px;">
-        🔒 <i>Ruang Eksklusif Sanubari penuh hanya boleh diakses oleh pemilik kotak Kasih Kit.</i>
-      </p>
-      <a href="index.html" class="copy-ref-btn" style="display:block; text-decoration:none; margin-bottom:8px;">
-        🎁 Dapatkan Kasih Kit Untuk Diri Sendiri
-      </a>
-      <button type="button" onclick="triggerBungaRampai()" style="width:100%; padding:10px; background:transparent; border:1px solid rgba(229,184,92,0.4); color:#F3D078; border-radius:10px; font-size:0.85rem; cursor:pointer;">
-        🌸 Tabur Bunga Rampai Lagi
-      </button>
+
+      <!-- PAPARAN B: ISI SURAT SELEPAS DIBUKA -->
+      <div id="openedLetterView" style="display:none;">
+        <div style="font-size:0.75rem; letter-spacing:2px; color:#E5B85C; font-weight:700; margin-bottom:6px;">WATIKAH ISTIMEWA UNTUK AWAK</div>
+        <h2 id="recipientTitle">💌 Kiriman Dari Insan Tersayang</h2>
+        <div style="background:rgba(212,175,55,0.12); border-left:3px solid #E5B85C; padding:16px; border-radius:12px; margin:14px 0; text-align:left;">
+          <div id="recipientMessage" style="font-family:'Playfair Display', serif; font-size:0.95rem; color:#F4EFE6; white-space:pre-line; line-height:1.75; font-style:italic;"></div>
+        </div>
+        <p style="font-size:0.8rem; color:#C9BFA9; margin-bottom:12px;">
+          🔒 <i>Ruang Eksklusif Sanubari penuh hanya boleh diakses oleh pemilik kotak Kasih Kit.</i>
+        </p>
+        <a href="index.html" class="copy-ref-btn" style="display:block; text-decoration:none; margin-bottom:8px;">
+          🎁 Dapatkan Kasih Kit Untuk Diri Sendiri
+        </a>
+        <button type="button" onclick="triggerBungaRampai()" style="width:100%; padding:10px; background:transparent; border:1px solid rgba(229,184,92,0.4); color:#F3D078; border-radius:10px; font-size:0.85rem; cursor:pointer;">
+          🌸 Tabur Bunga Rampai Lagi
+        </button>
+      </div>
     </div>
   </div>
 
   <script>
-    let currentCategory = "";
-    let lastIndex = -1;
-    let lastQuranIndex = -1;
-    let letterMode = "self";
+    let currentCategory = "", lastIndex = -1, lastQuranIndex = -1, letterMode = "self";
+    let audioCtx = null, isPlayingAmbient = false, pianoTimeout = null, noteStep = 0;
 
+    // Susunan lagu "Cahaya Sanubari" dengan tempo & dinamik jari manusia
+    // m = melodi tangan kanan | a = arpeggio tangan kiri | t = masa sebelum not seterusnya (ms) | v = kekuatan jari
+    const laguPianoReal = [
+      // VERSE 1: "Da-lam su-nyi ma-lam yang te-nang..."
+      { m: 587.33, a: [146.83, 220.00, 293.66], t: 650,  v: 0.22 }, // Da-
+      { m: 659.25, a: null,                     t: 650,  v: 0.24 }, // -lam
+      { m: 698.46, a: [220.00, 329.63, 440.00], t: 900,  v: 0.27 }, // su-
+      { m: 659.25, a: null,                     t: 550,  v: 0.23 }, // -nyi
+      { m: 587.33, a: [174.61, 261.63, 349.23], t: 850,  v: 0.25 }, // ma-
+      { m: 523.25, a: null,                     t: 600,  v: 0.21 }, // -lam
+      { m: 587.33, a: [146.83, 220.00, 293.66], t: 1850, v: 0.28 }, // te-nang... (Tahan lama + rubato)
+
+      // VERSE 2: "Sa-tu ca-ha-ya ke-cil mu-la me-nya-la..."
+      { m: 698.46, a: [174.61, 261.63, 349.23], t: 600,  v: 0.25 }, // Sa-
+      { m: 783.99, a: null,                     t: 600,  v: 0.27 }, // -tu
+      { m: 880.00, a: [220.00, 329.63, 440.00], t: 950,  v: 0.30 }, // ca-ha-
+      { m: 783.99, a: null,                     t: 550,  v: 0.26 }, // -ya
+      { m: 698.46, a: [196.00, 293.66, 392.00], t: 800,  v: 0.27 }, // ke-
+      { m: 659.25, a: null,                     t: 550,  v: 0.24 }, // -cil
+      { m: 587.33, a: [146.83, 220.00],         t: 1100, v: 0.26 }, // me-nya-
+      { m: 622.25, a: null,                     t: 1500, v: 0.29 }, // -la... (Masuk lenggok Hijaz)
+
+      // CHORUS: "Nya-la-kan-lah ca-ha-ya sa-nu-ba-ri..."
+      { m: 739.99, a: [146.83, 220.00, 369.99], t: 650,  v: 0.30 }, // Nya-
+      { m: 783.99, a: null,                     t: 600,  v: 0.31 }, // -la-
+      { m: 880.00, a: [196.00, 293.66, 392.00], t: 950,  v: 0.34 }, // -kan-lah
+      { m: 932.33, a: null,                     t: 1100, v: 0.36 }, // ca-ha-ya (Puncak emosi!)
+      { m: 880.00, a: [220.00, 329.63, 440.00], t: 750,  v: 0.32 }, // sa-
+      { m: 783.99, a: null,                     t: 600,  v: 0.29 }, // -nu-
+      { m: 739.99, a: [155.56, 233.08, 311.13], t: 950,  v: 0.30 }, // -ba-
+      { m: 587.33, a: [146.83, 220.00, 293.66], t: 2600, v: 0.32 }  // -ri... (Gema panjang penutup)
+    ];
+
+    function bunyiFeltPiano(freq, vol, dur, delay = 0) {
+      if (!audioCtx) return;
+      const start = audioCtx.currentTime + delay;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      const harmGain = audioCtx.createGain();
+
+      // Gabungan gelombang lembut + penapis "Felt Piano" supaya bunyi gebu macam piano kayu
+      osc1.type = 'sine';
+      osc2.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, start);
+      osc2.frequency.setValueAtTime(freq * 2, start);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1400, start); // Lembutkan bunyi tajam
+
+      harmGain.gain.setValueAtTime(0.05, start);
+
+      // Dinamik ketukan jari manusia & pedal sustain panjang
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.linearRampToValueAtTime(vol, start + 0.025);
+      gain.gain.exponentialRampToValueAtTime(vol * 0.45, start + 0.4);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+      osc1.connect(filter);
+      osc2.connect(harmGain);
+      harmGain.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(start); osc2.start(start);
+      osc1.stop(start + dur + 0.1); osc2.stop(start + dur + 0.1);
+    }
+
+    function mainkanLaguPiano() {
+      if (!isPlayingAmbient || !audioCtx) return;
+      const bar = laguPianoReal[noteStep % laguPianoReal.length];
+      noteStep++;
+
+      // Tangan kanan: mainkan melodi utama
+      bunyiFeltPiano(bar.m, bar.v, 2.8, 0);
+
+      // Tangan kiri: gulung kord arpeggio lembut (0ms, 160ms, 320ms) macam pemain piano sebenar!
+      if (bar.a) {
+        bar.a.forEach((bassFreq, idx) => {
+          bunyiFeltPiano(bassFreq, bar.v * 0.65, 3.4, idx * 0.16);
+        });
+      }
+
+      // Jadualkan not seterusnya ikut panjang emosi setiap suku kata
+      pianoTimeout = setTimeout(mainkanLaguPiano, bar.t);
+    }
+
+    function toggleAmbientAudio() {
+      const btn = document.getElementById('soundToggleBtn');
+      if (isPlayingAmbient) {
+        isPlayingAmbient = false;
+        if (pianoTimeout) { clearTimeout(pianoTimeout); pianoTimeout = null; }
+        btn.classList.remove('playing');
+        btn.innerText = "🎵 Alunan Tenang";
+      } else {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlayingAmbient = true;
+        noteStep = 0;
+        mainkanLaguPiano();
+        if (navigator.vibrate) navigator.vibrate(30);
+        btn.classList.add('playing');
+        btn.innerText = "⏸️ Henti Alunan";
+      }
+    }
+ 
     const pelitaBlessings = [
-      { text: "Alhamdulillah. Semoga awak rasa tenang hari ini. Terus kuat ya, awak tak keseorangan." },
-      { text: "Awak dah bertahan sampai ke hari ini — itu hebat. Semoga doa awak yang dalam diam segera dimakbulkan." },
-      { text: "Terima kasih sebab hargai diri sendiri hari ini. Awak layak rehat, awak layak gembira." }
+      "Alhamdulillah. Semoga awak rasa tenang hari ini. Terus kuat ya, awak tak keseorangan.",
+      "Awak dah bertahan sampai ke hari ini — itu hebat. Semoga doa awak yang dalam diam segera dimakbulkan.",
+      "Terima kasih sebab hargai diri sendiri hari ini. Awak layak rehat, awak layak gembira."
     ];
 
     const quranVerses = [
@@ -417,58 +532,49 @@
       { text: "“Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.”", ref: "— Surah Al-Baqarah: 286" },
       { text: "“Sesungguhnya Aku dekat.”", ref: "— Surah Al-Baqarah: 186" },
       { text: "“Ingatlah, hanya dengan mengingati Allah hati menjadi tenang.”", ref: "— Surah Ar-Ra'd: 28" },
-      { text: "“Boleh jadi kamu membenci sesuatu, padahal ia amat baik bagimu.”", ref: "— Surah Al-Baqarah: 216" },
-      { text: "“Berdoalah kepada-Ku, niscaya akan Kuperkenankan bagimu.”", ref: "— Surah Ghafir: 60" },
-      { text: "“Dan cukuplah Allah sebagai Pemelihara.”", ref: "— Surah Al-Ahzab: 3" }
+      { text: "“Berdoalah kepada-Ku, niscaya akan Kuperkenankan bagimu.”", ref: "— Surah Ghafir: 60" }
     ];
 
     function lightPelita() {
-      const stage = document.getElementById('pelitaStage');
-      const container = document.getElementById('mainContainer');
-      const blessingBox = document.getElementById('pelitaBlessing');
-      stage.classList.add('lit');
-      container.classList.add('lit-mode');
-      const pick = pelitaBlessings[Math.floor(Math.random() * pelitaBlessings.length)];
-      document.getElementById('blessingText').innerText = pick.text;
-      blessingBox.style.display = 'block';
+      document.getElementById('pelitaStage').classList.add('lit');
+      document.getElementById('mainContainer').classList.add('lit-mode');
+      document.getElementById('blessingText').innerText = pelitaBlessings[Math.floor(Math.random() * pelitaBlessings.length)];
+      document.getElementById('pelitaBlessing').style.display = 'block';
       triggerBungaRampai();
     }
 
     function triggerBungaRampai() {
       const items = ['🌸', '🌼', '🍃', '✨', '💛'];
-      for (let i = 0; i < 28; i++) {
+      for (let i = 0; i < 22; i++) {
         const el = document.createElement('div');
-        el.className = 'petal';
-        el.innerText = items[Math.floor(Math.random() * items.length)];
+        el.className = 'petal'; el.innerText = items[Math.floor(Math.random() * items.length)];
         el.style.left = Math.random() * 100 + 'vw';
         el.style.fontSize = (Math.random() * 10 + 13) + 'px';
         el.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
-        el.style.animationDelay = (Math.random() * 0.6) + 's';
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 5500);
+        setTimeout(() => el.remove(), 5000);
       }
     }
-
     const contentData = {
       cara_guna: {
         title: "🎈 Panduan Pasang Kit (Senang Je!)",
         showQuran: false,
         quotes: [
-          "Jom kita pasang. Tak payah susah-susah, ikut 4 langkah ni dah cukup:\n\n1️⃣ Belon Foil (Huruf/Angka): Masukkan muncung pam kat lubang injap bawah belon. Pam sampai 85% penuh je tau, jangan over. Lepas cabut, dia akan tutup sendiri.\n\n2️⃣ Belon Confetti: Lepas pam, gosok-gosok belon kat baju sekejap. Ni buat serpihan confetti dalam tu melekat cantik kat dinding belon.\n\n3️⃣ Alat Ikat Merah: Kalau susah nak ikat benang, lilit je muncung belon kat alat plastik merah tu. Senang, tak sakit tangan.\n\n4️⃣ Glue Dots: Kupas glue dot (yang bulat-bulat tu), tampal kat belakang belon, dan tekan perlahan kat dinding. Siap!\n\n⚠️ Nota Penting:\n• Jangan pam terlalu keras (nanti pecah!)\n• Elakkan tampal kat dinding yang baru dicat\n• Leraikan lampu perlahan-lahan bila nak simpan"
+          "Ikut 4 langkah mudah ni:\n\n1️⃣ Belon Foil: Masukkan muncung pam di lubang injap bawah. Pam sampai 85% penuh je—bila cabut, injap tutup sendiri.\n\n2️⃣ Belon Confetti: Gosok perlahan pada baju supaya serpihan confetti melekat cantik di dinding belon.\n\n3️⃣ Alat Ikat Merah: Lilit muncung belon getah pada alat merah—senang dan tak sakit jari.\n\n4️⃣ Glue Dots: Tampal di belakang belon dan tekan perlahan pada dinding.\n\n⚠️ Pantang Larang:\n• Jangan pam terlalu keras (nanti pecah!)\n• Elakkan tampal pada dinding yang baru dicat\n• Leraikan lampu perlahan-lahan bila nak simpan"
         ]
       },
       senarai_belanja: {
-        title: "📦 Kandungan Kotak (Ikut 3 Idea)",
+        title: "📦 Kelengkapan Penuh Dalam Kotak",
         showQuran: false,
         quotes: [
-          "Ini pecahan rasmi apa yang ada dalam kotak awak:\n\n🛠️ Aksesori Asas (Dikongsi Semua Edisi):\n• 1x Pam Belon\n• 1x Lampu 3m (Bateri)\n• 1x Alat Ikat Merah\n• 1x Glue Dots\n\n🎂 Sambutan Hari Jadi:\n• 1x Set Belon Huruf 'HAPPY BIRTHDAY'\n• 1x Belon Mahkota\n• 20x Belon Metalik\n• 5x Belon Konfeti\n\n👑 Sambutan Raja Sehari & Kasih:\n• 3x Belon Foil Hati\n• 10x Belon Metalik\n\n🎓 Sambuta Kejayaan & Syukur:\n• 2x Belon Foil Bintang\n• 10x Belon Metalik\n\n💡 Nota: Awak tak perlu guna semua belon sekali gus. Pilih satu edisi untuk hari ini, dan simpan baki belon untuk momen seterusnya!"
+          "Ini pecahan rasmi kelengkapan dalam 1 set Kasih Kit awak:\n\n✨ Pencahayaan & Aksesori:\n• 1x Lampu Fairy Lights 3m (Warm White)\n• 1x Pam Tangan Belon\n• 1x Alat Ikat Merah & Reben\n• 1x Gulung Glue Dots\n• 1x Kod QR Eksklusif Ruang Sanubari\n\n🎈 Set Belon Foil:\n• 1x Set Belon Huruf 'HAPPY BIRTHDAY'\n• 1x Belon Foil Mahkota\n• 3x Belon Foil Hati\n• 2x Belon Foil Bintang\n\n🥂 Set Belon Getah:\n• 40x Belon Metalik (Emas & Perak)\n• 5x Belon Konfeti\n\n♻️ Nota Jimat: Belon foil boleh dikempiskan guna straw, dilipat elok, dan disimpan semula untuk sambutan seterusnya!"
         ]
       },
       idea_sudut: {
-        title: "✨ Idea Hiasan Ikut Idea",
+        title: "✨ Idea Hiasan Ikut Sambutan",
         showQuran: false,
         quotes: [
-          "Kotak ni ada 3 idea. Ni cara nak style kan ikut edisi yang awak pilih:\n\n🎂 sambutan Hari Jadi (Diri Sendiri):\nJangan tunggu orang lain. Tampal belon huruf (contoh: 'H' atau 'B') kat dinding cermin bilik. Lilit lampu 3m kat sekeliling cermin tu. Bila malam, nyalakan lampu, pandang cermin, dan cakap 'Happy Birthday, awak hebat!'.\n\n👑 Sambutan Raja Sehari & Kasih (Raikan Kita):\nBuat surprise kecil kat ruang tamu. Letak belon foil hati kat atas meja, lilit lampu kat pasu bunga atau bingkai gambar berdua. Tak perlu makan besar, duduk sembang sambil minum kopi pun dah cukup romantic.\n\n🎓 Sambutan Kejayaan & Syukur (Raikan Insan Tersayang):\nNi masa untuk raikan mak, ayah, atau kawan yang baru grad. Lilit lampu kat sekeliling kad doa atau skrol graduasi. Letak belon bintang (foil) kat atas meja makan. Bila dorang balik rumah, terus nampak kejutan tu.\n\n🚗 Bonus (Kejutan Luar Rumah):\nNak buat surprise kat luar? Lilit lampu kat dalam bonet kereta, letak belon. Bila buka bonet waktu malam, memang wow! (Pastikan bateri lampu penuh).\n\n♻️ Simpan Semula:\nBelon foil boleh guna banyak kali. Kempiskan guna straw, lipat elok-elok, simpan dalam kotak. Sedia untuk edisi seterusnya!"
+          "🎂 Hari Jadi (Diri Sendiri):\nTampal belon huruf & mahkota di cermin bilik, lilit lampu 3m di sekelilingnya. Nyalakan lampu waktu malam dan raikan diri sendiri.\n\n👑 Raja Sehari & Kasih (Raikan Kita):\nLetak belon foil hati di meja makan atau ruang tamu bersama lampu hangat—cukup romantik walau ringkas.\n\n🎓 Kejayaan & Syukur (Insan Tersayang):\nLilit lampu di sekeliling kad doa atau skrol graduasi bersama belon bintang di atas meja makan.\n\n🚗 Bonus Kejutan Bonet Kereta:\nLilit lampu dalam bonet kereta dan susun belon metalik. Buka waktu malam memang terus terpukau!\n\n♻️ Simpan Semula:\nKempiskan belon foil guna straw dan simpan dalam kotak untuk majlis seterusnya."
         ]
       },
       hari_jadi: {
@@ -502,243 +608,174 @@
         title: "🕯️ Bila Rasa Penat",
         showQuran: true,
         quotes: [
-          "Awak tak perlu nampak kuat depan semua orang sepanjang masa. Kalau hari ni rasa penat nak melayan sesiapa, tutup pintu bilik sekejap dan rehatlah tanpa rasa bersalah.\n\nBertenang bukan tanda awak kalah, tapi cara jiwa awak mengumpul semula tenaga.",
-          "Kadang-kadang otak kita penat bukan sebab kerja yang berat, tapi sebab terlalu banyak memikirkan benda yang di luar kawalan kita.\n\nTarik nafas dalam-dalam, hembus perlahan, dan izinkan diri awak berhenti berfikir buat seketika."
+          "Tak apa kalau hari ni awak cuma mampu bernafas dan bertahan. Awak tak perlu sentiasa kuat di depan semua orang—di ruang ini, awak dibenarkan rehat tanpa rasa bersalah.",
+          "Kadang-kadang hati kita penat bukan sebab kerja yang banyak, tapi sebab terlalu lama memendam rasa seorang diri. Tarik nafas perlahan, dan lepaskan beban tu sekejap."
         ]
       },
       lepas_beban: {
         title: "🕊️ Lepas Beban",
         showQuran: true,
         quotes: [
-          "Ada perkara yang memang tak ditakdirkan untuk kita fahami jawapannya hari ini. Jangan paksa hati untuk terus faham semuanya sekaligus.\n\nLepaskan apa yang menyakitkan perlahan-lahan, dan serahkan urusan yang berat itu kepada Tuhan yang Maha Mengatur.",
-          "Menangis atau rasa kecewa bukan tanda awak lemah iman. Ia cuma tanda awak manusia biasa yang sedang memproses rasa.\n\nBila air mata dah kering nanti, semoga Allah gantikan ruang kosong di hati awak dengan ketenangan yang baru."
+          "Apa yang dah berlalu bukan lagi di tangan awak untuk diubah, dan apa yang belum tiba bukan tugas awak untuk risaukan malam ini. Serahkan yang di luar kawalan awak pada Tuhan.",
+          "Ada perkara yang memang kita tak dapat jawapannya sekarang. Belajar untuk melepaskan bukan tanda kalah, tapi tanda awak memilih ketenangan jiwa sendiri."
         ]
       },
       terima_doa: {
         title: "🤲 Terima & Doa",
         showQuran: true,
         quotes: [
-          "Ya Allah, tenangkanlah hati yang sedang membaca baris ini. Lapangkanlah dadanya daripada segala resah yang tidak terluah, dan permudahkanlah setiap urusannya yang terasa rumit.\n\nGantikanlah setiap lelahnya dengan rezeki yang halal, kesihatan yang baik, dan kebahagiaan yang kekal hingga ke akhirat. Amin.",
-          "Setiap doa yang awak bisikkan dalam sujud atau dalam diam tidak pernah hilang di langit. Ia cuma sedang menunggu waktu yang paling tepat untuk turun sebagai jawapan yang terbaik buat awak."
+          "Ya Allah, tenangkanlah hati yang gelisah ini, lapangkanlah urusan yang sempit, dan gantikanlah setiap lelah dengan rahmat yang tidak disangka-sangka.",
+          "Setiap doa yang awak bisikkan dalam diam tidak pernah hilang. Ia sedang disusun oleh Tuhan untuk tiba pada waktu yang paling tepat buat hidup awak."
         ]
       }
     };
+
+     
+
     function openModal(key) {
       currentCategory = key;
       const data = contentData[key];
       if (!data) return;
-
       document.getElementById('modalTitle').innerText = data.title;
-      const shuffleBtn = document.getElementById('shuffleBtn');
-      const quranBox = document.getElementById('modalQuranBox');
-
-      if (data.quotes.length > 1) {
-        shuffleBtn.style.display = 'block';
-        let randIdx = Math.floor(Math.random() * data.quotes.length);
-        lastIndex = randIdx;
-        document.getElementById('modalBody').innerText = data.quotes[randIdx];
-      } else {
-        shuffleBtn.style.display = 'none';
-        document.getElementById('modalBody').innerText = data.quotes[0];
-      }
-
-      if (data.showQuran) {
-        quranBox.style.display = 'block';
-        let qIdx = Math.floor(Math.random() * quranVerses.length);
-        lastQuranIndex = qIdx;
-        document.getElementById('modalQuranText').innerText = quranVerses[qIdx].text;
-        document.getElementById('modalQuranRef').innerText = quranVerses[qIdx].ref;
-      } else {
-        quranBox.style.display = 'none';
-      }
-
+      document.getElementById('shuffleBtn').style.display = data.quotes.length > 1 ? 'block' : 'none';
+      lastIndex = Math.floor(Math.random() * data.quotes.length);
+      document.getElementById('modalBody').innerText = data.quotes[lastIndex];
+      const qBox = document.getElementById('modalQuranBox');
+      if (data.showQuran) { qBox.style.display = 'block'; setRandomQuran(); } else { qBox.style.display = 'none'; }
       document.body.style.overflow = 'hidden';
       document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function setRandomQuran() {
+      let qIdx; do { qIdx = Math.floor(Math.random() * quranVerses.length); } while (qIdx === lastQuranIndex);
+      lastQuranIndex = qIdx;
+      document.getElementById('modalQuranText').innerText = quranVerses[qIdx].text;
+      document.getElementById('modalQuranRef').innerText = quranVerses[qIdx].ref;
     }
 
     function shuffleCategoryQuote() {
       const data = contentData[currentCategory];
       if (!data || data.quotes.length <= 1) return;
-      const bodyEl = document.getElementById('modalBody');
-      const qTextEl = document.getElementById('modalQuranText');
-      const qRefEl = document.getElementById('modalQuranRef');
-
-      bodyEl.style.opacity = 0;
-      setTimeout(() => {
-        let newIdx;
-        do { newIdx = Math.floor(Math.random() * data.quotes.length); } while (newIdx === lastIndex);
-        lastIndex = newIdx;
-        bodyEl.innerText = data.quotes[newIdx];
-        bodyEl.style.opacity = 1;
-
-        if (data.showQuran) {
-          let newQIdx;
-          do { newQIdx = Math.floor(Math.random() * quranVerses.length); } while (newQIdx === lastQuranIndex);
-          lastQuranIndex = newQIdx;
-          qTextEl.innerText = quranVerses[newQIdx].text;
-          qRefEl.innerText = quranVerses[newQIdx].ref;
-        }
-      }, 220);
+      let newIdx; do { newIdx = Math.floor(Math.random() * data.quotes.length); } while (newIdx === lastIndex);
+      lastIndex = newIdx;
+      document.getElementById('modalBody').innerText = data.quotes[newIdx];
+      if (data.showQuran) setRandomQuran();
     }
 
-    function closeModal() {
-      document.body.style.overflow = 'auto';
-      document.getElementById('modalOverlay').classList.remove('active');
-    }
-
+    function closeModal() { document.body.style.overflow = 'auto'; document.getElementById('modalOverlay').classList.remove('active'); }
     function openLetterModal() {
-      const saved = JSON.parse(localStorage.getItem('kasihKitCapsule') || 'null');
+      const saved = localStorage.getItem('sanubari_capsule');
+      if (saved) renderSavedCapsule(JSON.parse(saved)); else showWriteForm();
       document.body.style.overflow = 'hidden';
       document.getElementById('letterModalOverlay').classList.add('active');
-
-      if (saved && saved.text && saved.unlockDate) {
-        document.getElementById('writeLetterView').style.display = 'none';
-        document.getElementById('savedLetterView').style.display = 'block';
-
-        const todayStr = new Date().toISOString().split('T')[0];
-        document.getElementById('savedLetterDate').innerText = "⏳ Tarikh Buka: " + saved.unlockDate;
-
-        if (todayStr < saved.unlockDate) {
-          document.getElementById('lockedStateBox').style.display = 'block';
-          document.getElementById('savedLetterText').style.display = 'none';
-          document.getElementById('copyLetterBtn').style.display = 'none';
-          document.getElementById('unlockCountdownText').innerText =
-            "Kapsul ini dikunci sehingga " + saved.unlockDate + ". Datang semula pada tarikh tersebut untuk membacanya ✨";
-        } else {
-          document.getElementById('lockedStateBox').style.display = 'none';
-          document.getElementById('savedLetterText').style.display = 'block';
-          document.getElementById('copyLetterBtn').style.display = 'block';
-          document.getElementById('savedLetterText').innerText = saved.text;
-          triggerBungaRampai();
-        }
-      } else {
-        showWriteForm();
-      }
     }
 
-    function showWriteForm() {
-      document.getElementById('savedLetterView').style.display = 'none';
-      document.getElementById('writeLetterView').style.display = 'block';
-      switchLetterMode('self');
-    }
+    function closeLetterModal() { document.body.style.overflow = 'auto'; document.getElementById('letterModalOverlay').classList.remove('active'); }
+    function showWriteForm() { document.getElementById('savedLetterView').style.display = 'none'; document.getElementById('writeLetterView').style.display = 'block'; switchLetterMode('self'); }
 
-    function switchLetterMode(mode) {
+        function switchLetterMode(mode) {
       letterMode = mode;
-      const tabSelf = document.getElementById('tabSelf');
-      const tabShare = document.getElementById('tabShare');
-      const senderInput = document.getElementById('senderNameInput');
-      const dateGroup = document.getElementById('datePickerGroup');
-      const desc = document.getElementById('modeDesc');
-      const btn = document.getElementById('mainSaveBtn');
-
-      if (mode === 'self') {
-        tabSelf.style.background = '#E5B85C'; tabSelf.style.color = '#140F0B';
-        tabShare.style.background = 'transparent'; tabShare.style.color = '#F3D078';
-        senderInput.style.display = 'none';
-        dateGroup.style.display = 'block';
-        desc.innerText = "Kunci doa & harapan awak hari ini. Ia tak boleh dibuka di skrin sampai tarikh matang tiba!";
-        btn.innerText = "🔒 Kunci Kapsul";
-      } else {
-        tabShare.style.background = '#E5B85C'; tabShare.style.color = '#140F0B';
-        tabSelf.style.background = 'transparent'; tabSelf.style.color = '#F3D078';
-        senderInput.style.display = 'block';
-        dateGroup.style.display = 'none';
-        desc.innerText = "Tulis ucapan rahsia untuk pasangan, mak ayah atau kawan. Pautan khas akan disalin untuk dihantar di WhatsApp!";
-        btn.innerText = "💌 Salin Pautan Watikah";
-      }
+      const isSelf = mode === 'self';
+      document.getElementById('tabSelf').style.background = isSelf ? '#E5B85C' : 'transparent';
+      document.getElementById('tabSelf').style.color = isSelf ? '#140F0B' : '#F3D078';
+      document.getElementById('tabShare').style.background = !isSelf ? '#E5B85C' : 'transparent';
+      document.getElementById('tabShare').style.color = !isSelf ? '#140F0B' : '#F3D078';
+      document.getElementById('senderNameInput').style.display = isSelf ? 'none' : 'block';
+      document.getElementById('recipientPhoneInput').style.display = isSelf ? 'none' : 'block';
+      document.getElementById('datePickerGroup').style.display = isSelf ? 'block' : 'none';
+      document.getElementById('modeDesc').innerText = isSelf
+        ? "Kunci doa & harapan awak hari ini sampai tarikh matang tiba!"
+        : "Tulis ucapan rahsia & masukkan nombor penerima untuk hantar terus ke WhatsApp!";
+      document.getElementById('mainSaveBtn').innerText = isSelf ? "🔒 Kunci Kapsul" : "📲 Hantar ke WhatsApp";
     }
 
     function handleLetterAction() {
       const text = document.getElementById('letterInput').value.trim();
-      if (!text) {
-        alert("Sila tulis sesuatu dahulu sebelum meneruskan ya ✨");
-        return;
-      }
+      if (!text) { alert("Sila tulis luahan atau doa awak terlebih dahulu ✨"); return; }
 
       if (letterMode === 'self') {
         const unlockDate = document.getElementById('capsuleDate').value;
-        if (!unlockDate) {
-          alert("Sila pilih tarikh untuk membuka kapsul masa ini ⏳");
-          return;
-        }
-        localStorage.setItem('kasihKitCapsule', JSON.stringify({ text: text, unlockDate: unlockDate }));
-        downloadICS(unlockDate, text);
-        openLetterModal();
+        if (!unlockDate) { alert("Sila pilih tarikh buka kapsul masa ⏳"); return; }
+        const data = { text: text, unlockDate: unlockDate };
+        localStorage.setItem('sanubari_capsule', JSON.stringify(data));
+        const d = unlockDate.replace(/-/g, '');
+        const ics = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART;VALUE=DATE:" + d + "\nDTEND;VALUE=DATE:" + d + "\nSUMMARY:⏳ Buka Kapsul Masa Sanubari\nEND:VEVENT\nEND:VCALENDAR";
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+        a.download = "Kapsul-Sanubari.ics";
+        a.click();
+        renderSavedCapsule(data);
       } else {
-        const sender = document.getElementById('senderNameInput').value.trim() || "Insan Tersayang ✨";
-        const baseUrl = window.location.href.split('?')[0];
-        const shareUrl = baseUrl + "?from=" + encodeURIComponent(sender) + "&msg=" + encodeURIComponent(text);
+        const sender = document.getElementById('senderNameInput').value.trim() || "Insan Tersayang";
+        let rawPhone = document.getElementById('recipientPhoneInput').value.replace(/\D/g, '');
+        if (rawPhone.startsWith('0')) rawPhone = '6' + rawPhone; // Tukar 012... kepada 6012...
 
-        navigator.clipboard.writeText(shareUrl).then(() => {
-          alert("Pautan watikah rahsia telah disalin! Terus tampal (paste) dan hantar di WhatsApp penerima 💌");
-        }).catch(() => {
-          prompt("Salin pautan watikah rahsia di bawah:", shareUrl);
-        });
+        const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ s: sender, m: text }))));
+        const url = window.location.href.split('?')[0] + "?watikah=" + payload;
+
+        navigator.clipboard.writeText(url).catch(() => {});
+        const waMsg = "💌 *Watikah Rahsia Sanubari untuk awak*\n\nAda bingkisan kata & doa khas daripada *" + sender + "* melalui Kasih Kit.\n\nKlik pautan ini untuk buka sampul surat awak:\n" + url;
+        const waBase = "https://" + "wa.me/" + rawPhone + "?text=";
+        window.open(waBase + encodeURIComponent(waMsg), '_blank');
       }
     }
 
-    function downloadICS(dateStr, letterText) {
-      const cleanDate = dateStr.replace(/-/g, '');
-      const icsContent = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Kasih Kit//Ruang Sanubari//MS",
-        "BEGIN:VEVENT",
-        "DTSTART;VALUE=DATE:" + cleanDate,
-        "DTEND;VALUE=DATE:" + cleanDate,
-        "SUMMARY:⏳ Buka Kapsul Masa Kasih Kit ✨",
-        "DESCRIPTION:Hari ini tiba masanya untuk membuka semula doa & harapan yang awak kunci di Ruang Eksklusif Sanubari (" + window.location.href.split('?')[0] + ")",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
+    function unsealWatikah() {
+      document.getElementById('sealedEnvelopeView').style.display = 'none';
+      document.getElementById('openedLetterView').style.display = 'block';
+      triggerBungaRampai();
+      if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
 
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = "Kapsul-Masa-Kasih-Kit.ics";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      // Hidupkan alunan piano automatik bila penerima tekan buka sampul!
+      if (!isPlayingAmbient) {
+        toggleAmbientAudio();
+      }
+    }
+
+    function renderSavedCapsule(data) {
+      document.getElementById('writeLetterView').style.display = 'none';
+      document.getElementById('savedLetterView').style.display = 'block';
+      const locked = new Date().toISOString().split('T')[0] < data.unlockDate;
+      document.getElementById('savedLetterDate').innerText = "⏳ Tarikh Buka: " + data.unlockDate;
+      document.getElementById('lockedStateBox').style.display = locked ? 'block' : 'none';
+      document.getElementById('unlockCountdownText').innerText = "Dikunci sehingga " + data.unlockDate + ". Kembali semula pada tarikh tersebut ya 🤍";
+      document.getElementById('savedLetterText').style.display = locked ? 'none' : 'block';
+      document.getElementById('savedLetterText').innerText = data.text;
+      document.getElementById('copyLetterBtn').style.display = locked ? 'none' : 'block';
     }
 
     function copySavedLetter() {
-      const saved = JSON.parse(localStorage.getItem('kasihKitCapsule') || 'null');
-      if (saved && saved.text) {
-        navigator.clipboard.writeText(saved.text);
-        const btn = document.getElementById('copyLetterBtn');
-        btn.innerText = "✅ Surat Disalin!";
-        setTimeout(() => { btn.innerText = "📋 Salin Surat ke Notes / WhatsApp"; }, 2000);
-      }
-    }
-
-    function closeLetterModal() {
-      document.body.style.overflow = 'auto';
-      document.getElementById('letterModalOverlay').classList.remove('active');
+      navigator.clipboard.writeText(document.getElementById('savedLetterText').innerText).then(() => alert("✅ Surat Disalin!"));
     }
 
     function copyReferralLink() {
-      const mainUrl = window.location.href.replace(/[^/]*$/, 'index.html');
-      navigator.clipboard.writeText(mainUrl).then(() => {
-        const btn = document.getElementById('copyRefBtn');
-        btn.innerText = "✅ Pautan Kasih Kit Disalin!";
-        setTimeout(() => { btn.innerText = "📋 Salin Pautan Kasih Kit"; }, 2500);
-      });
+      navigator.clipboard.writeText(window.location.href.replace(/[^/]*$/, 'index.html')).then(() => alert("✅ Pautan Kasih Kit Disalin!"));
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      const msg = params.get('msg');
-      const from = params.get('from');
-      if (msg) {
-        document.getElementById('recipientTitle').innerText = "💌 Kiriman Dari " + (from || "Insan Tersayang");
-        document.getElementById('recipientMessage').innerText = msg;
-        document.body.style.overflow = 'hidden';
-        document.getElementById('recipientModalOverlay').classList.add('active');
-        triggerBungaRampai();
+      const h = new Date().getHours();
+      const greet = document.getElementById('timeGreeting');
+      if (greet) {
+        greet.innerText = h < 12
+          ? "Selamat pagi — mulakan hari dengan syukur & tenang ✨"
+          : h < 18
+          ? "Selamat petang — rehatkan minda sejenak di Ruang Sanubari ✨"
+          : "Selamat malam — nyalakan cahaya hangat & raikan detik ini ✨";
+      }
+
+      const w = new URLSearchParams(window.location.search).get('watikah');
+      if (w) {
+        try {
+          const dec = JSON.parse(decodeURIComponent(escape(atob(w))));
+          document.getElementById('sealedSenderTitle').innerText = "Ada Kiriman Dari " + dec.s;
+          document.getElementById('recipientTitle').innerText = "💌 Kiriman Dari " + dec.s;
+          document.getElementById('recipientMessage').innerText = dec.m;
+          document.getElementById('recipientModalOverlay').classList.add('active');
+        } catch (e) {}
       }
     });
 
-    document.addEventListener('keydown', function (e) {
+    document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeModal();
         closeLetterModal();
@@ -746,4 +783,4 @@
     });
   </script>
 </body>
-</html>
+</html> 
