@@ -688,7 +688,6 @@
         : "Tulis ucapan rahsia & masukkan nombor penerima untuk hantar terus ke WhatsApp!";
       document.getElementById('mainSaveBtn').innerText = isSelf ? "🔒 Kunci Kapsul" : "📲 Hantar ke WhatsApp";
     }
-
     function handleLetterAction() {
       const text = document.getElementById('letterInput').value.trim();
       if (!text) { alert("Sila tulis luahan atau doa awak terlebih dahulu ✨"); return; }
@@ -708,15 +707,13 @@
       } else {
         const sender = document.getElementById('senderNameInput').value.trim() || "Insan Tersayang";
         let rawPhone = document.getElementById('recipientPhoneInput').value.replace(/\D/g, '');
-        if (rawPhone.startsWith('0')) rawPhone = '6' + rawPhone; // Tukar 012... kepada 6012...
+        if (rawPhone.startsWith('0')) rawPhone = '6' + rawPhone;
 
-                const jsonStr = JSON.stringify({ s: sender, m: text });
+        const jsonStr = JSON.stringify({ s: sender, m: text });
         const bytes = new TextEncoder().encode(jsonStr);
         const binStr = Array.from(bytes, b => String.fromCharCode(b)).join('');
-        // Tukar +, / dan = supaya selamat dalam URL & WhatsApp
         const payload = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         const url = window.location.href.split('?')[0] + "?watikah=" + payload;
-
 
         navigator.clipboard.writeText(url).catch(() => {});
         const waMsg = "💌 *Watikah Rahsia Sanubari untuk awak*\n\nAda bingkisan kata & doa khas daripada *" + sender + "* melalui Kasih Kit.\n\nKlik pautan ini untuk buka sampul surat awak:\n" + url;
@@ -728,11 +725,10 @@
     function unsealWatikah() {
       document.getElementById('sealedEnvelopeView').style.display = 'none';
       document.getElementById('openedLetterView').style.display = 'block';
-      triggerBungaRampai();
+      if (typeof triggerBungaRampai === 'function') triggerBungaRampai();
       if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
 
-      // Hidupkan alunan piano automatik bila penerima tekan buka sampul!
-      if (!isPlayingAmbient) {
+      if (!isPlayingAmbient && typeof toggleAmbientAudio === 'function') {
         toggleAmbientAudio();
       }
     }
@@ -757,6 +753,26 @@
       navigator.clipboard.writeText(window.location.href.replace(/[^/]*$/, 'index.html')).then(() => alert("✅ Pautan Kasih Kit Disalin!"));
     }
 
+    function bukaWatikahDariUrl() {
+      const w = new URLSearchParams(window.location.search).get('watikah');
+      if (!w) return;
+      try {
+        let b64 = w.replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+
+        const binStr = atob(b64);
+        const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
+        const dec = JSON.parse(new TextDecoder().decode(bytes));
+
+        document.getElementById('sealedSenderTitle').innerText = "Ada Kiriman Dari " + dec.s;
+        document.getElementById('recipientTitle').innerText = "💌 Kiriman Dari " + dec.s;
+        document.getElementById('recipientMessage').innerText = dec.m;
+        document.getElementById('recipientModalOverlay').classList.add('active');
+      } catch (e) {
+        alert("Ralat buka watikah: " + e.message);
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       const h = new Date().getHours();
       const greet = document.getElementById('timeGreeting');
@@ -764,36 +780,21 @@
         greet.innerText = h < 12
           ? "Selamat pagi — mulakan hari dengan syukur & tenang ✨"
           : h < 18
-          ? "Selamat petang — rehatkan minda sejenak di Ruang Sanubari ✨"
+          ? "Selamat petang — rehatkan minda sekejap di Ruang Sanubari ✨"
           : "Selamat malam — nyalakan cahaya hangat & raikan detik ini ✨";
       }
-
-            const w = new URLSearchParams(window.location.search).get('watikah');
-      if (w) {
-        try {
-          // Pulihkan ruang kosong (dari link lama) & simbol URL-safe kepada Base64 asal
-          let b64 = w.replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
-          while (b64.length % 4) b64 += '=';
-
-          const binStr = atob(b64);
-          const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
-          const dec = JSON.parse(new TextDecoder().decode(bytes));
-
-          document.getElementById('sealedSenderTitle').innerText = "Ada Kiriman Dari " + dec.s;
-          document.getElementById('recipientTitle').innerText = "💌 Kiriman Dari " + dec.s;
-          document.getElementById('recipientMessage').innerText = dec.m;
-          document.getElementById('recipientModalOverlay').classList.add('active');
-        } catch (e) {
-          console.error("Ralat buka watikah:", e);
-        }
-      }
+      bukaWatikahDariUrl();
+    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeModal();
-        closeLetterModal();
+        if (typeof closeModal === 'function') closeModal();
+        if (typeof closeLetterModal === 'function') closeLetterModal();
       }
     });
   </script>
 </body>
-</html> 
+</html>
+
+         
+    
