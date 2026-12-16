@@ -729,8 +729,11 @@
     }
 
     function copySavedLetter() { navigator.clipboard.writeText(document.getElementById('savedLetterText').innerText).then(() => alert("✅ Surat Disalin!")); }
-    function copyReferralLink() { navigator.clipboard.writeText(window.location.href.replace(/[^/]*$/, 'index.html')).then(() => alert("✅ Pautan Kasih Kit Disalin!")); }
-
+    function copyReferralLink() {
+      const linkUtama = window.location.href.replace(/[^/]*$/, 'index.html');
+      const teksKongsi = "✨ Hadiahkan ketenangan & kejutan bermakna buat insan tersayang!\n\nSaya baru saja teroka ruang istimewa dari *Kasih Kit* — lengkap dengan set kejutan, alunan piano menenangkan & ruang doa eksklusif Sanubari 🕯️🤍\n\nTengok di sini:\n" + linkUtama;
+      navigator.clipboard.writeText(teksKongsi).then(() => alert("✅ Ayat & Pautan Kasih Kit Disalin! Sedia untuk di-paste ke sesiapa sahaja 🤍"));
+    }
     function bukaWatikahDariUrl() {
       const w = new URLSearchParams(window.location.search).get('watikah');
       if (!w) return false;
