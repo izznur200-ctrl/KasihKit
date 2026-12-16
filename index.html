@@ -191,7 +191,7 @@
           <div class="tile-label">📦 Kelengkapan Dalam 1 Set</div>
           <ul class="kit-mini">
             <li>✨ <b>Lampu Fairy Lights 3m</b> (Warm White)</li>
-            <li>🎈 <b>Belon Foil:</b> Huruf 'HAPPY BIRTHDAY', 1 Mahkota, 3 Hati &amp; 2 Bintang</li>
+            <li>🎈 <b>Belon Foil Lengkap:</b> 1 Mahkota, 3 Hati &amp; 2 Bintang <i>(sesuai semua majlis)</i> + <b>Percuma</b> 1 Set Huruf 'HAPPY BIRTHDAY' <i>(simpan untuk hari jadi!)</i></li>
             <li>🥂 <b>Belon Getah:</b> 40 Belon Metalik (Emas &amp; Perak) + 5 Konfeti</li>
             <li>🛠️ <b>Aksesori:</b> Pam tangan, glue dots, alat ikat &amp; reben</li>
             <li>💌 <b>Stiker QR Ruang Sanubari:</b> Koleksi doa, Pelita Cahaya &amp; Kapsul Masa</li>
@@ -215,7 +215,7 @@
         </div>
       </div>
 
-      <!-- PETAK 5: HARGA & BORANG TEMPAHAN -->
+       <!-- PETAK 5: HARGA & BORANG TEMPAHAN -->
       <div class="bento-card order-tile span-full" id="borangTempah">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <div>
@@ -229,12 +229,33 @@
           </div>
         </div>
 
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:12px 0; text-align:center; font-size:0.76rem; color:#EAE2D3;">
+          <div style="background:rgba(10,7,5,0.55); padding:8px 6px; border-radius:10px; border:1px solid rgba(229,184,92,0.25);">
+            📦 <b>Kotak Rapi</b><br><span style="color:#B7AC96;">Selamat &amp; kemas</span>
+          </div>
+          <div style="background:rgba(10,7,5,0.55); padding:8px 6px; border-radius:10px; border:1px solid rgba(229,184,92,0.25);">
+            🚚 <b>Pos Pantas</b><br><span style="color:#B7AC96;">Seluruh SM &amp; SS</span>
+          </div>
+          <div style="background:rgba(10,7,5,0.55); padding:8px 6px; border-radius:10px; border:1px solid rgba(229,184,92,0.25);">
+            🤍 <b>Jaminan Kami</b><br><span style="color:#B7AC96;">Bantuan penuh WA</span>
+          </div>
+        </div>
+
         <div class="form-grid">
           <input type="text" id="custName" class="form-input" placeholder="Nama Penuh Penerima *">
           <input type="tel" id="custPhone" class="form-input" placeholder="No. Telefon (Contoh: 012-3456789) *">
+          <select id="custRegion" class="form-input" onchange="kiraJumlahHarga()">
+            <option value="45">📍 Semenanjung Malaysia (RM45 / set)</option>
+            <option value="52">✈️ Sabah &amp; Sarawak (RM52 / set)</option>
+          </select>
+          <select id="custQty" class="form-input" onchange="kiraJumlahHarga()">
+            <option value="1">📦 Kuantiti: 1 Set</option>
+            <option value="2">📦 Kuantiti: 2 Set (Jimat Pos!)</option>
+            <option value="3">📦 Kuantiti: 3 Set</option>
+          </select>
           <textarea id="custAddress" class="form-input" rows="2" placeholder="Alamat Penuh &amp; Poskod *" style="grid-column: 1 / -1;"></textarea>
           <input type="text" id="custPromo" class="form-input" placeholder="Kod Diskaun TikTok (Jika ada)" style="text-transform: uppercase;">
-          <button type="button" id="submitOrderBtn" class="primary-btn" onclick="sendToWhatsApp()">Semak Slot &amp; Tempah di WhatsApp ✨</button>
+          <button type="button" id="submitOrderBtn" class="primary-btn" onclick="sendToWhatsApp()">Tempah Sekarang (RM45) ✨</button>
         </div>
       </div>
     </div>
@@ -378,14 +399,30 @@
       document.getElementById('modalOverlay').classList.remove('active');
     }
 
+        function kiraJumlahHarga() {
+      const hargaUnit = parseInt(document.getElementById('custRegion').value);
+      const qty = parseInt(document.getElementById('custQty').value);
+      const jumlah = hargaUnit * qty;
+      document.getElementById('submitOrderBtn').innerText = "Tempah Sekarang (RM" + jumlah + ") ✨";
+    }
+
     async function sendToWhatsApp() {
       const name = document.getElementById('custName').value.trim();
       const phone = document.getElementById('custPhone').value.trim();
       const address = document.getElementById('custAddress').value.trim();
       const promo = document.getElementById('custPromo').value.trim().toUpperCase();
+      const regionEl = document.getElementById('custRegion');
+      const regionText = regionEl.options[regionEl.selectedIndex].text;
+      const qty = parseInt(document.getElementById('custQty').value);
+      const jumlah = parseInt(regionEl.value) * qty;
 
       if (!name || !phone || !address) {
-        alert("Sila lengkapkan Nama, No. Telefon dan Alamat untuk semakan slot & penghantaran Kasih Kit ya ✨");
+        alert("Sila lengkapkan Nama, No. Telefon dan Alamat untuk semakan slot ya ✨");
+        return;
+      }
+
+      if (phone.replace(/\D/g, '').length < 9) {
+        alert("Sila masukkan nombor telefon yang sah (sekurang-kurangnya 9 angka) 📱");
         return;
       }
 
@@ -399,25 +436,27 @@
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ name: name, phone: phone, address: address, promo: promo })
+            body: JSON.stringify({ name: name, phone: phone, address: address, promo: promo, qty: qty, total: jumlah })
           });
         } catch (err) {}
       }
 
       btn.disabled = false;
-      btn.innerText = "Semak Slot & Tempah di WhatsApp ✨";
+      kiraJumlahHarga();
 
       const promoText = promo ? "\nKod Diskaun: *" + promo + "*" : "";
       const message =
         "*SEMAKAN SLOT & TEMPAHAN KASIH KIT* ✨\n\n" +
         "Nama: " + name + "\n" +
         "No Tel: " + phone + "\n" +
+        "Lokasi Pos: " + regionText + "\n" +
+        "Kuantiti: *" + qty + " Set*\n" +
+        "Anggaran Jumlah: *RM" + jumlah + "*\n" +
         "Alamat: " + address +
         promoText + "\n\n" +
         "_(Mohon sahkan slot & kongsikan kod QR bayaran ya ✨)_";
 
-      const waBase = "https://" + "wa.me/";
-      window.open(waBase + SELLER_WHATSAPP + "?text=" + encodeURIComponent(message), '_blank');
+      window.open("https://" + "wa.me/" + SELLER_WHATSAPP + "?text=" + encodeURIComponent(message), '_blank');
     }
 
     document.addEventListener('keydown', function (e) {
