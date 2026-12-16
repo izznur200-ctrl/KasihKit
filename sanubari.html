@@ -710,8 +710,13 @@
         let rawPhone = document.getElementById('recipientPhoneInput').value.replace(/\D/g, '');
         if (rawPhone.startsWith('0')) rawPhone = '6' + rawPhone; // Tukar 012... kepada 6012...
 
-        const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ s: sender, m: text }))));
+                const jsonStr = JSON.stringify({ s: sender, m: text });
+        const bytes = new TextEncoder().encode(jsonStr);
+        const binStr = Array.from(bytes, b => String.fromCharCode(b)).join('');
+        // Tukar +, / dan = supaya selamat dalam URL & WhatsApp
+        const payload = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         const url = window.location.href.split('?')[0] + "?watikah=" + payload;
+
 
         navigator.clipboard.writeText(url).catch(() => {});
         const waMsg = "💌 *Watikah Rahsia Sanubari untuk awak*\n\nAda bingkisan kata & doa khas daripada *" + sender + "* melalui Kasih Kit.\n\nKlik pautan ini untuk buka sampul surat awak:\n" + url;
@@ -763,17 +768,25 @@
           : "Selamat malam — nyalakan cahaya hangat & raikan detik ini ✨";
       }
 
-      const w = new URLSearchParams(window.location.search).get('watikah');
+            const w = new URLSearchParams(window.location.search).get('watikah');
       if (w) {
         try {
-          const dec = JSON.parse(decodeURIComponent(escape(atob(w))));
+          // Pulihkan ruang kosong (dari link lama) & simbol URL-safe kepada Base64 asal
+          let b64 = w.replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+
+          const binStr = atob(b64);
+          const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
+          const dec = JSON.parse(new TextDecoder().decode(bytes));
+
           document.getElementById('sealedSenderTitle').innerText = "Ada Kiriman Dari " + dec.s;
           document.getElementById('recipientTitle').innerText = "💌 Kiriman Dari " + dec.s;
           document.getElementById('recipientMessage').innerText = dec.m;
           document.getElementById('recipientModalOverlay').classList.add('active');
-        } catch (e) {}
+        } catch (e) {
+          console.error("Ralat buka watikah:", e);
+        }
       }
-    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
