@@ -8,12 +8,8 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <script>
-  const d = String.fromCharCode(46);
-  const s = document.createElement('script');
-  s.src = 'https://cdnjs' + d + 'cloudflare' + d + 'com/ajax/libs/qrious/4' + d + '0' + d + '2/qrious' + d + 'min' + d + 'js';
-  document.head.appendChild(s);
-  </script>
+  <script src="https://unpkg.com"></script>
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -675,18 +671,20 @@
       document.getElementById('tabSelf').style.color = isSelf ? '#140F0B' : '#F3D078';
       document.getElementById('tabShare').style.background = !isSelf ? '#E5B85C' : 'transparent';
       document.getElementById('tabShare').style.color = !isSelf ? '#140F0B' : '#F3D078';
-      document.getElementById('senderNameInput').style.display = isSelf ? 'none' : 'block';
-      document.getElementById('recipientPhoneInput').style.display = isSelf ? 'none' : 'block';
-      document.getElementById('datePickerGroup').style.display = isSelf ? 'block' : 'none';
       document.getElementById('modeDesc').innerText = isSelf
-        ? "Kunci doa & harapan awak hari ini sampai tarikh matang tiba!"
-        : "Tulis ucapan rahsia & masukkan nombor penerima untuk hantar terus ke WhatsApp!";
-      document.getElementById('mainSaveBtn').innerText = isSelf ? "🔒 Kunci Kapsul" : "📲 Hantar ke WhatsApp";
+        ? "Kunci doa & harapan awak hari ini. Ia tak boleh dibuka di skrin sampai tarikh matang tiba!"
+        : "Tulis ucapan rahsia untuk insan tersayang. Sistem akan jana Kad Gambar eksklusif untuk dikongsi terus ke WhatsApp 💌";
+      document.getElementById('senderNameInput').style.display = isSelf ? 'none' : 'block';
+      document.getElementById('recipientPhoneInput').style.display = 'none';
+      document.getElementById('datePickerGroup').style.display = isSelf ? 'block' : 'none';
+      document.getElementById('mainSaveBtn').innerText = isSelf ? "🔒 Kunci Kapsul" : "💌 Kongsi Kad ke WhatsApp";
     }
 
-        function handleLetterAction() {
+
+                function handleLetterAction() {
       const text = document.getElementById('letterInput').value.trim();
       if (!text) { alert("Sila tulis luahan atau doa awak terlebih dahulu ✨"); return; }
+
       if (letterMode === 'self') {
         const unlockDate = document.getElementById('capsuleDate').value;
         if (!unlockDate) { alert("Sila pilih tarikh buka kapsul masa ⏳"); return; }
@@ -702,121 +700,209 @@
         renderSavedCapsule(data);
       } else {
         const sender = document.getElementById('senderNameInput').value.trim() || "Insan Tersayang";
-        let rawPhone = document.getElementById('recipientPhoneInput').value.replace(/\D/g, '');
-        if (rawPhone.startsWith('0')) rawPhone = '6' + rawPhone;
+        const hurufAwal = sender.replace(/[^a-zA-Z]/g, '').charAt(0).toUpperCase() || "K";
 
-        const jsonStr = JSON.stringify({ s: sender, m: text });
-        const bytes = new TextEncoder().encode(jsonStr);
-        const binStr = Array.from(bytes, b => String.fromCharCode(b)).join('');
-        const payload = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-        const url = window.location.href.split('?')[0] + "?watikah=" + payload;
-
-        // Semak jika pustaka QR berjaya dimuatkan
-        if (typeof QRious === 'undefined') {
-          alert("Sistem Kad QR sedang dimuatkan. Sila semak sambungan internet dan cuba sebentar lagi.");
-          return;
-        }
-
-        // 1. Jana Kod QR
-        const qr = new QRious({
-          value: url,
-          size: 320,
-          level: 'M',
-          foreground: '#140F0B',
-          background: '#FFFFFF'
-        });
-
-        // 2. Lukis Kad Gambar Eksklusif Tema Sanubari (Gelap & Emas)
         const canvas = document.createElement('canvas');
         canvas.width = 800;
-        canvas.height = 1050;
+        canvas.height = 1150;
         const ctx = canvas.getContext('2d');
 
-        // Latar belakang gelap mewah Sanubari
+        // 1. Latar Belakang Gelap Mewah Sanubari
         ctx.fillStyle = '#140F0B';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Bingkai emas berkembar
-        ctx.strokeStyle = '#E5B85C';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
-        ctx.strokeStyle = 'rgba(229, 184, 92, 0.35)';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(50, 50, canvas.width - 100, canvas.height - 100);
+        const bgGlow = ctx.createRadialGradient(400, 550, 50, 400, 550, 520);
+        bgGlow.addColorStop(0, 'rgba(229, 184, 92, 0.22)');
+        bgGlow.addColorStop(1, 'rgba(20, 15, 11, 0)');
+        ctx.fillStyle = bgGlow;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Tajuk & Nama Pengirim
+        // Tajuk Atas Luar Gulungan
+        ctx.fillStyle = '#E5B85C';
+        ctx.font = 'bold 17px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✨ WARKAH MERENTAS ZAMAN • SANUBARI ✨', canvas.width / 2, 65);
+
+        // 2. Kertas Perkamen Klasik (Bahagian Tengah Scroll)
+        const paperGrad = ctx.createLinearGradient(110, 130, 690, 960);
+        paperGrad.addColorStop(0, '#F5EBD6');
+        paperGrad.addColorStop(0.5, '#EFE0C4');
+        paperGrad.addColorStop(1, '#E3CEAA');
+        ctx.fillStyle = paperGrad;
+        ctx.fillRect(110, 130, 580, 840);
+
+        // Bayang-bayang tepi kertas supaya nampak melengkung 3D
+        const leftShadow = ctx.createLinearGradient(110, 0, 145, 0);
+        leftShadow.addColorStop(0, 'rgba(60, 40, 20, 0.25)');
+        leftShadow.addColorStop(1, 'rgba(60, 40, 20, 0)');
+        ctx.fillStyle = leftShadow;
+        ctx.fillRect(110, 130, 35, 840);
+
+        const rightShadow = ctx.createLinearGradient(655, 0, 690, 0);
+        rightShadow.addColorStop(0, 'rgba(60, 40, 20, 0)');
+        rightShadow.addColorStop(1, 'rgba(60, 40, 20, 0.25)');
+        ctx.fillStyle = rightShadow;
+        ctx.fillRect(655, 130, 35, 840);
+
+        // Garis bingkai halus di atas kertas perkamen
+        ctx.strokeStyle = 'rgba(138, 101, 44, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(130, 160, 540, 780);
+
+        // 3. Batang Penggulung Atas & Bawah (Kayu Gelap & Kepala Emas)
+        function lukisBatangScroll(yPos) {
+          // Batang kayu gelap
+          const woodGrad = ctx.createLinearGradient(0, yPos - 16, 0, yPos + 16);
+          woodGrad.addColorStop(0, '#4A3219');
+          woodGrad.addColorStop(0.4, '#7A542E');
+          woodGrad.addColorStop(1, '#2E1E0E');
+          ctx.fillStyle = woodGrad;
+          ctx.fillRect(75, yPos - 15, 650, 30);
+
+          // Kepala penggulung emas kiri & kanan
+          ctx.fillStyle = '#E5B85C';
+          ctx.fillRect(55, yPos - 20, 22, 40);
+          ctx.fillRect(723, yPos - 20, 22, 40);
+
+          ctx.fillStyle = '#B8892D';
+          ctx.fillRect(45, yPos - 12, 10, 24);
+          ctx.fillRect(745, yPos - 12, 10, 24);
+        }
+
+        lukisBatangScroll(130); // Gulungan Atas
+        lukisBatangScroll(970); // Gulungan Bawah
+
+        // 4. Tarikh & Kepala Surat Klasik
+        const tarikhHariIni = new Date().toLocaleDateString('ms-MY', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        });
+
+        ctx.fillStyle = '#7A5B32';
+        ctx.font = 'italic 17px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Termaktub pada ' + tarikhHariIni, canvas.width / 2, 205);
+
+        ctx.fillStyle = '#4A3219';
+        ctx.font = 'bold 26px Georgia, serif';
+        ctx.fillText('Bingkisan Khas Buat Awak', canvas.width / 2, 245);
+
+        // Garis hiasan bawah tajuk
+        ctx.strokeStyle = 'rgba(138, 101, 44, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(250, 265);
+        ctx.lineTo(550, 265);
+        ctx.stroke();
+
+        // 5. Susun Isi Warkah di Tengah Kertas
+        ctx.fillStyle = '#2C1D11';
+        ctx.font = 'italic 23px Georgia, serif';
+        ctx.textAlign = 'center';
+
+        const maxWidth = 490;
+        const lineHeight = 36;
+        const paragraphs = text.split('\n');
+        let lines = [];
+
+        paragraphs.forEach(para => {
+          const words = para.split(' ');
+          let currentLine = '';
+          words.forEach(word => {
+            const testLine = currentLine + word + ' ';
+            if (ctx.measureText(testLine).width > maxWidth && currentLine !== '') {
+              lines.push(currentLine.trim());
+              currentLine = word + ' ';
+            } else {
+              currentLine = testLine;
+            }
+          });
+          lines.push(currentLine.trim());
+        });
+
+        if (lines.length > 12) {
+          lines = lines.slice(0, 12);
+          lines[11] += '...';
+        }
+
+        const totalTextHeight = lines.length * lineHeight;
+        let startY = 290 + (450 - totalTextHeight) / 2 + 20;
+
+        lines.forEach(line => {
+          ctx.fillText(line, canvas.width / 2, startY);
+          startY += lineHeight;
+        });
+
+        // 6. Tandatangan Pengirim
+        ctx.fillStyle = '#4A3219';
+        ctx.font = 'italic bold 22px Georgia, serif';
+        ctx.fillText('— Nukilan Ikhlas, ' + sender, canvas.width / 2, 785);
+
+        // 7. Cop Mohor Lilin (Wax Seal) Merah Hati & Emas di Bawah Surat
+        const sealX = canvas.width / 2;
+        const sealY = 865;
+
+        // Bayang cop lilin
+        ctx.beginPath();
+        ctx.arc(sealX + 2, sealY + 4, 42, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+        ctx.fill();
+
+        // Bulatan luar lilin merah marun
+        ctx.beginPath();
+        ctx.arc(sealX, sealY, 42, 0, Math.PI * 2);
+        ctx.fillStyle = '#8B1E24';
+        ctx.fill();
+
+        // Lingkaran dalam cop lilin
+        ctx.beginPath();
+        ctx.arc(sealX, sealY, 33, 0, Math.PI * 2);
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Huruf awal nama pengirim di tengah cop lilin
         ctx.fillStyle = '#F3D078';
         ctx.font = 'bold 30px Georgia, serif';
         ctx.textAlign = 'center';
-        ctx.fillText('✨ WATIKAH RAHSIA SANUBARI ✨', canvas.width / 2, 135);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(hurufAwal, sealX, sealY + 2);
+        ctx.textBaseline = 'alphabetic';
 
-        ctx.fillStyle = '#EAE2D3';
-        ctx.font = 'italic 25px Georgia, serif';
-        ctx.fillText('Bingkisan khas daripada ' + sender, canvas.width / 2, 195);
+        // 8. Cop Rasmi Kasih Kit & Penafian di Paling Bawah
+        ctx.fillStyle = '#9E8E78';
+        ctx.font = 'italic 14px sans-serif';
+        ctx.fillText('Nota: Warkah ini ditulis sepenuhnya oleh pengirim.', canvas.width / 2, 1030);
 
-        // Kotak Putih Berbingkai Emas untuk QR
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(220, 250, 360, 360);
-        ctx.strokeStyle = '#E5B85C';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(220, 250, 360, 360);
+        ctx.fillStyle = '#E5B85C';
+        ctx.font = 'bold 18px sans-serif';
+        ctx.fillText('KASIH KIT • RUANG ALIRAN SANUBARI', canvas.width / 2, 1075);
+        ctx.fillStyle = '#C9BFA9';
+        ctx.font = '16px sans-serif';
+        ctx.fillText('kasihkit' + String.fromCharCode(46) + 'space', canvas.width / 2, 1105);
 
-        const qrImg = new Image();
-        qrImg.src = qr.toDataURL();
-        qrImg.onload = async function() {
-          ctx.drawImage(qrImg, 240, 270, 320, 320);
+        // 9. Terus Kongsi Gambar Scroll ke WhatsApp
+        canvas.toBlob(async (blob) => {
+          const failGambar = new File([blob], 'Warkah-Sanubari.png', { type: 'image/png' });
 
-          // Arahan penerima
-          ctx.fillStyle = '#F4EFE6';
-          ctx.font = '22px sans-serif';
-          ctx.fillText('Imbas (Scan) atau tekan lama Kod QR di atas', canvas.width / 2, 685);
-          ctx.fillText('untuk membuka sampul watikah awak 💌', canvas.width / 2, 720);
-
-          // Penafian ringkas & Cop Rasmi Kasih Kit
-          ctx.fillStyle = '#B7AC96';
-          ctx.font = 'italic 16px sans-serif';
-          ctx.fillText('Nota: Bingkisan ini ditulis sepenuhnya oleh pengirim.', canvas.width / 2, 815);
-
-          ctx.fillStyle = '#E5B85C';
-          ctx.font = 'bold 20px sans-serif';
-          ctx.fillText('KASIH KIT • RUANG ALIRAN SANUBARI', canvas.width / 2, 915);
-          ctx.fillStyle = '#C9BFA9';
-          ctx.font = '18px sans-serif';
-          ctx.fillText('kasihkit.space', canvas.width / 2, 950);
-
-          // 3. Kongsi atau Muat Turun Kad PNG
-          canvas.toBlob(async (blob) => {
-            const failGambar = new File([blob], 'Watikah-KasihKit.png', { type: 'image/png' });
-
-            if (!rawPhone && navigator.canShare && navigator.canShare({ files: [failGambar] })) {
-              try {
-                await navigator.share({
-                  files: [failGambar],
-                  title: 'Watikah Rahsia Sanubari',
-                  text: '💌 Ada bingkisan kata & doa khas daripada ' + sender + ' melalui Kasih Kit.'
-                });
-                return;
-              } catch (err) {
-                console.log('Share dibatalkan:', err);
-              }
+          if (navigator.canShare && navigator.canShare({ files: [failGambar] })) {
+            try {
+              await navigator.share({
+                files: [failGambar],
+                title: 'Warkah Merentas Zaman — Sanubari',
+                text: '📜 Ada gulungan warkah istimewa daripada ' + sender + ' buat awak.'
+              });
+            } catch (err) {
+              console.log('Share dibatalkan:', err);
             }
-
-            // Simpan gambar & buka WhatsApp penerima
+          } else {
             const linkMuatTurun = document.createElement('a');
             linkMuatTurun.href = URL.createObjectURL(blob);
-            linkMuatTurun.download = 'Watikah-KasihKit.png';
+            linkMuatTurun.download = 'Warkah-Sanubari.png';
             linkMuatTurun.click();
-
-            const waMsg = "💌 *Watikah Rahsia Sanubari untuk awak*\n\nAda bingkisan kata & doa khas daripada *" + sender + "* melalui Kasih Kit.\n\n_(Sila imbas atau tekan lama pada Kad Gambar QR yang dilampirkan untuk membuka sampul watikah awak ✨)_";
-            setTimeout(() => {
-              alert("Kad Gambar QR telah disimpan! Sila lampirkan (attach) gambar 'Watikah-KasihKit.png' di WhatsApp sebentar lagi.");
-              window.open("https://" + "wa.me/" + rawPhone + "?text=" + encodeURIComponent(waMsg), '_blank');
-            }, 500);
-          }, 'image/png');
-        };
+            alert("Warkah Scroll telah disimpan! Sila hantar gambar 'Warkah-Sanubari.png' di WhatsApp 📜");
+          }
+        }, 'image/png');
       }
     }
-
 
     function unsealWatikah() {
       document.getElementById('sealedEnvelopeView').style.display = 'none';
