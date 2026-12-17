@@ -680,7 +680,7 @@
       document.getElementById('mainSaveBtn').innerText = isSelf ? "🔒 Kunci Kapsul" : "💌 Kongsi Kad ke WhatsApp";
     }
 
-function handleLetterAction() {
+    function handleLetterAction() {
       const text = document.getElementById('letterInput').value.trim();
       if (!text) { alert("Sila tulis luahan atau doa awak terlebih dahulu ✨"); return; }
 
@@ -699,105 +699,140 @@ function handleLetterAction() {
         renderSavedCapsule(data);
       } else {
         const sender = document.getElementById('senderNameInput').value.trim() || "Insan Tersayang";
-        const hurufAwal = sender.replace(/[^a-zA-Z]/g, '').charAt(0).toUpperCase() || "K";
 
         const canvas = document.createElement('canvas');
         canvas.width = 800;
         canvas.height = 1150;
         const ctx = canvas.getContext('2d');
 
-        // 1. Latar Belakang Gelap Mewah Sanubari
-        ctx.fillStyle = '#140F0B';
+        // 1. Latar Belakang Malam Gelap Sanubari
+        ctx.fillStyle = '#0B0806';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        const bgGlow = ctx.createRadialGradient(400, 550, 50, 400, 550, 520);
-        bgGlow.addColorStop(0, 'rgba(229, 184, 92, 0.22)');
-        bgGlow.addColorStop(1, 'rgba(20, 15, 11, 0)');
-        ctx.fillStyle = bgGlow;
+        // Pancaran cahaya hangat dari tengah balang
+        const ambientGlow = ctx.createRadialGradient(400, 560, 40, 400, 560, 520);
+        ambientGlow.addColorStop(0, 'rgba(243, 208, 120, 0.25)');
+        ambientGlow.addColorStop(0.55, 'rgba(229, 184, 92, 0.08)');
+        ambientGlow.addColorStop(1, 'rgba(11, 8, 6, 0)');
+        ctx.fillStyle = ambientGlow;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // Tajuk Atas Luar Gulungan
-        ctx.fillStyle = '#E5B85C';
-        ctx.font = 'bold 17px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('✨ WARKAH MERENTAS ZAMAN • SANUBARI ✨', canvas.width / 2, 65);
+        // Bingkai emas halus di tepi kad
+        ctx.strokeStyle = 'rgba(229, 184, 92, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
 
-        // 2. Kertas Perkamen Klasik (Bahagian Tengah Scroll)
-        const paperGrad = ctx.createLinearGradient(110, 130, 690, 960);
-        paperGrad.addColorStop(0, '#F5EBD6');
-        paperGrad.addColorStop(0.5, '#EFE0C4');
-        paperGrad.addColorStop(1, '#E3CEAA');
-        ctx.fillStyle = paperGrad;
-        ctx.fillRect(110, 130, 580, 840);
-
-        // Bayang-bayang tepi kertas supaya nampak melengkung 3D
-        const leftShadow = ctx.createLinearGradient(110, 0, 145, 0);
-        leftShadow.addColorStop(0, 'rgba(60, 40, 20, 0.25)');
-        leftShadow.addColorStop(1, 'rgba(60, 40, 20, 0)');
-        ctx.fillStyle = leftShadow;
-        ctx.fillRect(110, 130, 35, 840);
-
-        const rightShadow = ctx.createLinearGradient(655, 0, 690, 0);
-        rightShadow.addColorStop(0, 'rgba(60, 40, 20, 0)');
-        rightShadow.addColorStop(1, 'rgba(60, 40, 20, 0.25)');
-        ctx.fillStyle = rightShadow;
-        ctx.fillRect(655, 130, 35, 840);
-
-        // Garis bingkai halus di atas kertas perkamen
-        ctx.strokeStyle = 'rgba(138, 101, 44, 0.35)';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(130, 160, 540, 780);
-
-        // 3. Batang Penggulung Atas & Bawah (Kayu Gelap & Kepala Emas)
-        function lukisBatangScroll(yPos) {
-          // Batang kayu gelap
-          const woodGrad = ctx.createLinearGradient(0, yPos - 16, 0, yPos + 16);
-          woodGrad.addColorStop(0, '#4A3219');
-          woodGrad.addColorStop(0.4, '#7A542E');
-          woodGrad.addColorStop(1, '#2E1E0E');
-          ctx.fillStyle = woodGrad;
-          ctx.fillRect(75, yPos - 15, 650, 30);
-
-          // Kepala penggulung emas kiri & kanan
-          ctx.fillStyle = '#E5B85C';
-          ctx.fillRect(55, yPos - 20, 22, 40);
-          ctx.fillRect(723, yPos - 20, 22, 40);
-
-          ctx.fillStyle = '#B8892D';
-          ctx.fillRect(45, yPos - 12, 10, 24);
-          ctx.fillRect(745, yPos - 12, 10, 24);
-        }
-
-        lukisBatangScroll(130); // Gulungan Atas
-        lukisBatangScroll(970); // Gulungan Bawah
-
-        // 4. Tarikh & Kepala Surat Klasik
+        // Tajuk & Tarikh di Bahagian Atas
         const tarikhHariIni = new Date().toLocaleDateString('ms-MY', {
           day: 'numeric', month: 'long', year: 'numeric'
         });
 
-        ctx.fillStyle = '#7A5B32';
-        ctx.font = 'italic 17px Georgia, serif';
+        ctx.fillStyle = '#E5B85C';
+        ctx.font = 'bold 17px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('Termaktub pada ' + tarikhHariIni, canvas.width / 2, 205);
+        ctx.fillText('✨ BALANG CAHAYA SANUBARI ✨', canvas.width / 2, 85);
 
-        ctx.fillStyle = '#4A3219';
-        ctx.font = 'bold 26px Georgia, serif';
-        ctx.fillText('Bingkisan Khas Buat Awak', canvas.width / 2, 245);
+        ctx.fillStyle = '#F3D078';
+        ctx.font = 'bold 28px Georgia, serif';
+        ctx.fillText('Doa & Cahaya Yang Dititipkan', canvas.width / 2, 130);
 
-        // Garis hiasan bawah tajuk
-        ctx.strokeStyle = 'rgba(138, 101, 44, 0.45)';
+        ctx.fillStyle = '#B7AC96';
+        ctx.font = 'italic 16px Georgia, serif';
+        ctx.fillText(tarikhHariIni, canvas.width / 2, 160);
+
+        // 2. Lukis Penutup Gabus & Leher Balang Kaca
+        // Penutup gabus (cork)
+        const corkGrad = ctx.createLinearGradient(310, 205, 490, 245);
+        corkGrad.addColorStop(0, '#8C6239');
+        corkGrad.addColorStop(0.5, '#B88958');
+        corkGrad.addColorStop(1, '#6E4A26');
+        ctx.fillStyle = corkGrad;
         ctx.beginPath();
-        ctx.moveTo(250, 265);
-        ctx.lineTo(550, 265);
+        ctx.roundRect(315, 205, 170, 38, [10, 10, 2, 2]);
+        ctx.fill();
+
+        // Rim kaca leher balang
+        ctx.fillStyle = 'rgba(255, 248, 235, 0.14)';
+        ctx.strokeStyle = 'rgba(243, 208, 120, 0.65)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(295, 240, 210, 26, 8);
+        ctx.fill();
         ctx.stroke();
 
-        // 5. Susun Isi Warkah di Tengah Kertas
-        ctx.fillStyle = '#2C1D11';
+        // 3. Badan Utama Balang Kaca (Glass Jar Body)
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(120, 266, 560, 660, 65);
+
+        // Isi kaca lutsinar gelap hangat
+        const jarGrad = ctx.createLinearGradient(120, 266, 680, 926);
+        jarGrad.addColorStop(0, 'rgba(255, 248, 235, 0.08)');
+        jarGrad.addColorStop(0.5, 'rgba(229, 184, 92, 0.05)');
+        jarGrad.addColorStop(1, 'rgba(255, 248, 235, 0.10)');
+        ctx.fillStyle = jarGrad;
+        ctx.fill();
+
+        // Garis luar balang kaca berkilau emas
+        ctx.strokeStyle = 'rgba(243, 208, 120, 0.7)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Kilauan pantulan kaca di sisi kiri & kanan
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(148, 330);
+        ctx.lineTo(148, 860);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(243, 208, 120, 0.18)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(652, 340);
+        ctx.lineTo(652, 850);
+        ctx.stroke();
+
+        // 4. Taburan Kunang-Kunang Bercahaya (Fireflies) Di Dalam Balang
+        const kunangCoords = [
+          { x: 185, y: 330, r: 5, g: 38 },
+          { x: 610, y: 345, r: 6, g: 45 },
+          { x: 220, y: 420, r: 4, g: 30 },
+          { x: 580, y: 450, r: 5, g: 36 },
+          { x: 175, y: 560, r: 6, g: 44 },
+          { x: 620, y: 610, r: 4.5, g: 34 },
+          { x: 210, y: 740, r: 5.5, g: 42 },
+          { x: 590, y: 760, r: 6, g: 46 },
+          { x: 280, y: 845, r: 5, g: 38 },
+          { x: 510, y: 855, r: 5.5, g: 40 },
+          { x: 400, y: 315, r: 4.5, g: 35 },
+          { x: 350, y: 875, r: 4, g: 30 }
+        ];
+
+        kunangCoords.forEach(k => {
+          // Aura cahaya kunang-kunang
+          const fGlow = ctx.createRadialGradient(k.x, k.y, 1, k.x, k.y, k.g);
+          fGlow.addColorStop(0, 'rgba(255, 243, 176, 0.95)');
+          fGlow.addColorStop(0.35, 'rgba(243, 208, 120, 0.45)');
+          fGlow.addColorStop(1, 'rgba(243, 208, 120, 0)');
+          ctx.fillStyle = fGlow;
+          ctx.beginPath();
+          ctx.arc(k.x, k.y, k.g, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Teras cahaya putih-emas kunang-kunang
+          ctx.fillStyle = '#FFFBE0';
+          ctx.beginPath();
+          ctx.arc(k.x, k.y, k.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 5. Susun Isi Ucapan Di Tengah Balang Kaca
+        ctx.fillStyle = '#F7F1E5';
         ctx.font = 'italic 23px Georgia, serif';
         ctx.textAlign = 'center';
 
-        const maxWidth = 490;
+        const maxWidth = 460;
         const lineHeight = 36;
         const paragraphs = text.split('\n');
         let lines = [];
@@ -817,77 +852,48 @@ function handleLetterAction() {
           lines.push(currentLine.trim());
         });
 
-        if (lines.length > 12) {
-          lines = lines.slice(0, 12);
-          lines[11] += '...';
+        if (lines.length > 11) {
+          lines = lines.slice(0, 11);
+          lines[10] += '...';
         }
 
         const totalTextHeight = lines.length * lineHeight;
-        let startY = 290 + (450 - totalTextHeight) / 2 + 20;
+        let startY = 340 + (420 - totalTextHeight) / 2 + 20;
 
         lines.forEach(line => {
           ctx.fillText(line, canvas.width / 2, startY);
           startY += lineHeight;
         });
 
-        // 6. Tandatangan Pengirim
-        ctx.fillStyle = '#4A3219';
+        // 6. Tandatangan Pengirim Di Bahagian Bawah Balang
+        ctx.fillStyle = '#F9E29C';
         ctx.font = 'italic bold 22px Georgia, serif';
-        ctx.fillText('— Nukilan Ikhlas, ' + sender, canvas.width / 2, 785);
+        ctx.fillText('— Titipan ikhlas, ' + sender + ' ✨', canvas.width / 2, 815);
 
-        // 7. Cop Mohor Lilin (Wax Seal) Merah Hati & Emas di Bawah Surat
-        const sealX = canvas.width / 2;
-        const sealY = 865;
+        ctx.restore();
 
-        // Bayang cop lilin
-        ctx.beginPath();
-        ctx.arc(sealX + 2, sealY + 4, 42, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
-        ctx.fill();
-
-        // Bulatan luar lilin merah marun
-        ctx.beginPath();
-        ctx.arc(sealX, sealY, 42, 0, Math.PI * 2);
-        ctx.fillStyle = '#8B1E24';
-        ctx.fill();
-
-        // Lingkaran dalam cop lilin
-        ctx.beginPath();
-        ctx.arc(sealX, sealY, 33, 0, Math.PI * 2);
-        ctx.strokeStyle = '#D4AF37';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // Huruf awal nama pengirim di tengah cop lilin
-        ctx.fillStyle = '#F3D078';
-        ctx.font = 'bold 30px Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(hurufAwal, sealX, sealY + 2);
-        ctx.textBaseline = 'alphabetic';
-
-        // 8. Cop Rasmi Kasih Kit & Penafian di Paling Bawah
+        // 7. Cop Rasmi Kasih Kit & Penafian Di Luar Balang (Bawah)
         ctx.fillStyle = '#9E8E78';
         ctx.font = 'italic 14px sans-serif';
-        ctx.fillText('Nota: Warkah ini ditulis sepenuhnya oleh pengirim.', canvas.width / 2, 1030);
+        ctx.fillText('Nota: Bingkisan ini ditulis sepenuhnya oleh pengirim.', canvas.width / 2, 995);
 
-        ctx.fillStyle = '#E5B85C';
-        ctx.font = 'bold 18px sans-serif';
-        ctx.fillText('KASIH KIT • RUANG ALIRAN SANUBARI', canvas.width / 2, 1075);
+        ctx.fillStyle = '#F3D078';
+        ctx.font = 'bold 19px sans-serif';
+        ctx.fillText('KASIH KIT • RUANG ALIRAN SANUBARI', canvas.width / 2, 1045);
         ctx.fillStyle = '#C9BFA9';
         ctx.font = '16px sans-serif';
-        ctx.fillText('kasihkit' + String.fromCharCode(46) + 'space', canvas.width / 2, 1105);
+        ctx.fillText('kasihkit' + String.fromCharCode(46) + 'space', canvas.width / 2, 1075);
 
-        // 9. Terus Kongsi Gambar Scroll ke WhatsApp
+        // 8. Terus Kongsi Gambar Balang Kunang-Kunang ke WhatsApp
         canvas.toBlob(async (blob) => {
-          const failGambar = new File([blob], 'Warkah-Sanubari.png', { type: 'image/png' });
+          const failGambar = new File([blob], 'Balang-Sanubari.png', { type: 'image/png' });
 
           if (navigator.canShare && navigator.canShare({ files: [failGambar] })) {
             try {
               await navigator.share({
                 files: [failGambar],
-                title: 'Warkah Merentas Zaman — Sanubari',
-                text: '📜 Ada gulungan warkah istimewa daripada ' + sender + ' buat awak.'
+                title: 'Balang Cahaya Sanubari — Kasih Kit',
+                text: '✨ Ada balang cahaya & doa khas daripada ' + sender + ' buat awak.'
               });
             } catch (err) {
               console.log('Share dibatalkan:', err);
@@ -895,14 +901,14 @@ function handleLetterAction() {
           } else {
             const linkMuatTurun = document.createElement('a');
             linkMuatTurun.href = URL.createObjectURL(blob);
-            linkMuatTurun.download = 'Warkah-Sanubari.png';
+            linkMuatTurun.download = 'Balang-Sanubari.png';
             linkMuatTurun.click();
-            alert("Warkah Scroll telah disimpan! Sila hantar gambar 'Warkah-Sanubari.png' di WhatsApp 📜");
+            alert("Balang Cahaya Kunang-Kunang telah disimpan! Sila hantar gambar 'Balang-Sanubari.png' di WhatsApp ✨");
           }
         }, 'image/png');
       }
     }
-                
+   
 
     function unsealWatikah() {
       document.getElementById('sealedEnvelopeView').style.display = 'none';
