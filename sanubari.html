@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
+  <script src="https://unpkg.com"></script>
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -680,7 +680,7 @@
       document.getElementById('mainSaveBtn').innerText = isSelf ? "🔒 Kunci Kapsul" : "📲 Hantar ke WhatsApp";
     }
 
-    function handleLetterAction() {
+        function handleLetterAction() {
       const text = document.getElementById('letterInput').value.trim();
       if (!text) { alert("Sila tulis luahan atau doa awak terlebih dahulu ✨"); return; }
       if (letterMode === 'self') {
@@ -698,18 +698,121 @@
         renderSavedCapsule(data);
       } else {
         const sender = document.getElementById('senderNameInput').value.trim() || "Insan Tersayang";
-let rawPhone = document.getElementById('recipientPhoneInput').value.replace(/\D/g, '');
-if (rawPhone.startsWith('0')) rawPhone = '6' + rawPhone;
-const jsonStr = JSON.stringify({ s: sender, m: text });
-const bytes = new TextEncoder().encode(jsonStr);
-const binStr = Array.from(bytes, b => String.fromCharCode(b)).join('');
-const payload = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const url = window.location.href.split('?')[0] + "?watikah=" + payload;
-navigator.clipboard.writeText(url).catch(() => {});
-const waMsg = "💌 *Watikah Rahsia Sanubari untuk awak*\n\nAda bingkisan kata & doa khas daripada *" + sender + "* melalui Kasih Kit.\n\nKlik pautan ini untuk buka sampul surat awak:\n" + url;
-window.open("https://" + "wa.me/" + rawPhone + "?text=" + encodeURIComponent(waMsg), '_blank');
-}
-}
+        let rawPhone = document.getElementById('recipientPhoneInput').value.replace(/\D/g, '');
+        if (rawPhone.startsWith('0')) rawPhone = '6' + rawPhone;
+
+        const jsonStr = JSON.stringify({ s: sender, m: text });
+        const bytes = new TextEncoder().encode(jsonStr);
+        const binStr = Array.from(bytes, b => String.fromCharCode(b)).join('');
+        const payload = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        const url = window.location.href.split('?')[0] + "?watikah=" + payload;
+
+        // Semak jika pustaka QR berjaya dimuatkan
+        if (typeof QRious === 'undefined') {
+          alert("Sistem Kad QR sedang dimuatkan. Sila semak sambungan internet dan cuba sebentar lagi.");
+          return;
+        }
+
+        // 1. Jana Kod QR
+        const qr = new QRious({
+          value: url,
+          size: 320,
+          level: 'M',
+          foreground: '#140F0B',
+          background: '#FFFFFF'
+        });
+
+        // 2. Lukis Kad Gambar Eksklusif Tema Sanubari (Gelap & Emas)
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 1050;
+        const ctx = canvas.getContext('2d');
+
+        // Latar belakang gelap mewah Sanubari
+        ctx.fillStyle = '#140F0B';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Bingkai emas berkembar
+        ctx.strokeStyle = '#E5B85C';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+        ctx.strokeStyle = 'rgba(229, 184, 92, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(50, 50, canvas.width - 100, canvas.height - 100);
+
+        // Tajuk & Nama Pengirim
+        ctx.fillStyle = '#F3D078';
+        ctx.font = 'bold 30px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✨ WATIKAH RAHSIA SANUBARI ✨', canvas.width / 2, 135);
+
+        ctx.fillStyle = '#EAE2D3';
+        ctx.font = 'italic 25px Georgia, serif';
+        ctx.fillText('Bingkisan khas daripada ' + sender, canvas.width / 2, 195);
+
+        // Kotak Putih Berbingkai Emas untuk QR
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(220, 250, 360, 360);
+        ctx.strokeStyle = '#E5B85C';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(220, 250, 360, 360);
+
+        const qrImg = new Image();
+        qrImg.src = qr.toDataURL();
+        qrImg.onload = async function() {
+          ctx.drawImage(qrImg, 240, 270, 320, 320);
+
+          // Arahan penerima
+          ctx.fillStyle = '#F4EFE6';
+          ctx.font = '22px sans-serif';
+          ctx.fillText('Imbas (Scan) atau tekan lama Kod QR di atas', canvas.width / 2, 685);
+          ctx.fillText('untuk membuka sampul watikah awak 💌', canvas.width / 2, 720);
+
+          // Penafian ringkas & Cop Rasmi Kasih Kit
+          ctx.fillStyle = '#B7AC96';
+          ctx.font = 'italic 16px sans-serif';
+          ctx.fillText('Nota: Bingkisan ini ditulis sepenuhnya oleh pengirim.', canvas.width / 2, 815);
+
+          ctx.fillStyle = '#E5B85C';
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText('KASIH KIT • RUANG ALIRAN SANUBARI', canvas.width / 2, 915);
+          ctx.fillStyle = '#C9BFA9';
+          ctx.font = '18px sans-serif';
+          ctx.fillText('kasihkit.space', canvas.width / 2, 950);
+
+          // 3. Kongsi atau Muat Turun Kad PNG
+          canvas.toBlob(async (blob) => {
+            const failGambar = new File([blob], 'Watikah-KasihKit.png', { type: 'image/png' });
+
+            if (!rawPhone && navigator.canShare && navigator.canShare({ files: [failGambar] })) {
+              try {
+                await navigator.share({
+                  files: [failGambar],
+                  title: 'Watikah Rahsia Sanubari',
+                  text: '💌 Ada bingkisan kata & doa khas daripada ' + sender + ' melalui Kasih Kit.'
+                });
+                return;
+              } catch (err) {
+                console.log('Share dibatalkan:', err);
+              }
+            }
+
+            // Simpan gambar & buka WhatsApp penerima
+            const linkMuatTurun = document.createElement('a');
+            linkMuatTurun.href = URL.createObjectURL(blob);
+            linkMuatTurun.download = 'Watikah-KasihKit.png';
+            linkMuatTurun.click();
+
+            const waMsg = "💌 *Watikah Rahsia Sanubari untuk awak*\n\nAda bingkisan kata & doa khas daripada *" + sender + "* melalui Kasih Kit.\n\n_(Sila imbas atau tekan lama pada Kad Gambar QR yang dilampirkan untuk membuka sampul watikah awak ✨)_";
+            setTimeout(() => {
+              alert("Kad Gambar QR telah disimpan! Sila lampirkan (attach) gambar 'Watikah-KasihKit.png' di WhatsApp sebentar lagi.");
+              window.open("https://" + "wa.me/" + rawPhone + "?text=" + encodeURIComponent(waMsg), '_blank');
+            }, 500);
+          }, 'image/png');
+        };
+      }
+    }
+
 
     function unsealWatikah() {
       document.getElementById('sealedEnvelopeView').style.display = 'none';
