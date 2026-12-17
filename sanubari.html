@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://cloudflare.com"></script>
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -154,6 +156,7 @@
       flex: 1; padding: 12px 10px; background: rgba(245, 235, 220, 0.08); color: #EAE2D3;
       border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
     }
+    
   </style>
 </head>
 <body>
@@ -695,18 +698,18 @@
         renderSavedCapsule(data);
       } else {
         const sender = document.getElementById('senderNameInput').value.trim() || "Insan Tersayang";
-        let rawPhone = document.getElementById('recipientPhoneInput').value.replace(/\D/g, '');
-        if (rawPhone.startsWith('0')) rawPhone = '6' + rawPhone;
-        const jsonStr = JSON.stringify({ s: sender, m: text });
-        const bytes = new TextEncoder().encode(jsonStr);
-        const binStr = Array.from(bytes, b => String.fromCharCode(b)).join('');
-        const payload = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-        const url = window.location.href.split('?')[0] + "?watikah=" + payload;
-        navigator.clipboard.writeText(url).catch(() => {});
-        const waMsg = "💌 *Watikah Rahsia Sanubari untuk awak*\n\nAda bingkisan kata & doa khas daripada *" + sender + "* melalui Kasih Kit.\n\nKlik pautan ini untuk buka sampul surat awak:\n" + url;
-        window.open("https://" + "wa.me/" + rawPhone + "?text=" + encodeURIComponent(waMsg), '_blank');
-      }
-    }
+let rawPhone = document.getElementById('recipientPhoneInput').value.replace(/\D/g, '');
+if (rawPhone.startsWith('0')) rawPhone = '6' + rawPhone;
+const jsonStr = JSON.stringify({ s: sender, m: text });
+const bytes = new TextEncoder().encode(jsonStr);
+const binStr = Array.from(bytes, b => String.fromCharCode(b)).join('');
+const payload = btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const url = window.location.href.split('?')[0] + "?watikah=" + payload;
+navigator.clipboard.writeText(url).catch(() => {});
+const waMsg = "💌 *Watikah Rahsia Sanubari untuk awak*\n\nAda bingkisan kata & doa khas daripada *" + sender + "* melalui Kasih Kit.\n\nKlik pautan ini untuk buka sampul surat awak:\n" + url;
+window.open("https://" + "wa.me/" + rawPhone + "?text=" + encodeURIComponent(waMsg), '_blank');
+}
+}
 
     function unsealWatikah() {
       document.getElementById('sealedEnvelopeView').style.display = 'none';
@@ -735,26 +738,7 @@
       navigator.clipboard.writeText(teksKongsi).then(() => alert("✅ Ayat & Pautan Kasih Kit Disalin! Sedia untuk di-paste ke sesiapa sahaja 🤍"));
     }
 
-    function bukaWatikahDariUrl() {
-      const w = new URLSearchParams(window.location.search).get('watikah');
-      if (!w) return false;
-      try {
-        let b64 = w.replace(/ /g, '+').replace(/-/g, '+').replace(/_/g, '/');
-        while (b64.length % 4) b64 += '=';
-        const binStr = atob(b64);
-        const bytes = Uint8Array.from(binStr, c => c.charCodeAt(0));
-        const dec = JSON.parse(new TextDecoder().decode(bytes));
-        document.getElementById('mainContainer').style.display = 'none';
-        document.getElementById('sealedSenderTitle').innerText = "Ada Kiriman Dari " + dec.s;
-        document.getElementById('recipientTitle').innerText = "💌 Kiriman Dari " + dec.s;
-        document.getElementById('recipientMessage').innerText = dec.m;
-        document.getElementById('recipientModalOverlay').classList.add('active');
-        return true;
-      } catch (e) {
-        alert("Ralat buka watikah: " + e.message);
-        return false;
-      }
-    }
+    
 
     function semakKunciVIP() {
       if (localStorage.getItem('sanubari_vip_unlocked') === 'true') return;
