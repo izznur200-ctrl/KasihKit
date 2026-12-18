@@ -884,7 +884,9 @@
         ctx.font = '16px sans-serif';
         ctx.fillText('kasihkit' + String.fromCharCode(46) + 'space', canvas.width / 2, 1075);
 
-        // 8. Terus Kongsi Gambar Balang Kunang-Kunang ke WhatsApp
+        // 8. Terus Kongsi Gambar Balang Kunang-Kunang + Ayat #3 ke WhatsApp
+        const linkLanding = 'https://kasihkit' + String.fromCharCode(46) + 'space';
+
         canvas.toBlob(async (blob) => {
           const failGambar = new File([blob], 'Balang-Sanubari.png', { type: 'image/png' });
 
@@ -893,7 +895,7 @@
               await navigator.share({
                 files: [failGambar],
                 title: 'Balang Cahaya Sanubari — Kasih Kit',
-                text: '✨ Ada balang cahaya & doa khas daripada ' + sender + ' buat awak.'
+                text: '✨ Ada kiriman balang cahaya & doa khas daripada ' + sender + ' buat awak!\n\n🎈 Nak buat kejutan hari jadi, anniversary atau hadiahkan set kotak lampu & belon DIY lengkap dengan ruang doa macam ni? Tengok Kasih Kit: ' + linkLanding
               });
             } catch (err) {
               console.log('Share dibatalkan:', err);
@@ -908,7 +910,7 @@
         }, 'image/png');
       }
     }
-   
+
 
     function unsealWatikah() {
       document.getElementById('sealedEnvelopeView').style.display = 'none';
