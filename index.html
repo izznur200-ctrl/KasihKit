@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kasih Kit — Kad Kejutan Interaktif &amp; QR</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='%23E5B85C'/></svg>">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://cloudflare.com"></script>
   <style>
@@ -141,6 +143,7 @@
           <span id="statusKuotaBadge" style="font-size:0.75rem; padding:5px 12px; border-radius:20px; background:rgba(229,184,92,0.18); color:#F3D078; border:1px solid #E5B85C; font-weight:800;">🎁 Baki: 1 Kredit Percuma</span>
         </div>
 
+        <!-- BORANG AKTIF -->
         <div id="borangCiptaBalang">
           <div style="display:grid; gap:8px; margin-bottom:12px;">
             <select id="temaBalang" class="form-input" onchange="tukarTemaBalang()">
@@ -174,10 +177,102 @@
 
           <button type="button" class="primary-btn" onclick="janaDanKongsiGambar()">📲 Kongsi Kad Sampul + QR ke WhatsApp ✨</button>
         </div>
-  <script src="https://cloudflare.com"></script>
+
+        <!-- SKRIN KUNCI BILA 0 KREDIT -->
+        <div id="skrinKunciBalang" style="display:none; text-align:center; padding:12px 4px;">
+          <div style="font-size:2rem; margin-bottom:6px;">🔒</div>
+          <div class="tile-title">Kuota Percuma Awak Sudah Tamat</div>
+          <p class="tile-text" style="margin-bottom:14px;">Tambah kredit untuk terus mencipta kad kejutan interaktif tanpa had masa!</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
+            <button type="button" class="secondary-btn" style="margin-top:0;" onclick="beliPekKredit(5, 3)">⚡ 3 Kredit — RM5</button>
+            <button type="button" class="primary-btn" style="padding:11px; font-size:0.86rem;" onclick="beliPekKredit(10, 10)">👑 10 Kredit — RM10</button>
+          </div>
+          <div style="border-top:1px dashed rgba(229,184,92,0.3); padding-top:12px;">
+            <div style="font-size:0.78rem; color:#C9BFA9; margin-bottom:6px;">Sudah buat bayaran? Masukkan kod tebus di bawah:</div>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="inputKodVip" class="form-input" placeholder="Contoh: KK5-19" style="text-transform:uppercase;">
+              <button type="button" onclick="tebusKodKredit()" style="padding:0 16px; background:#E5B85C; color:#140F0B; border:none; border-radius:10px; font-weight:800; cursor:pointer;">Tebus</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOTAK 4: PRE-ORDER KOTAK FIZIKAL -->
+      <div class="bento-card span-full">
+        <div class="tile-label">🎁 EDISI FIZIKAL TERHAD</div>
+        <div class="tile-title">📦 Tempah Set Kotak Kasih Kit (Batch 1)</div>
+        <p class="tile-text" style="margin-bottom:12px;">Lengkap dengan kad cetakan emas eksklusif, sampul lilin &amp; <b>percuma 10 Kredit Digital</b>.</p>
+        <div style="display:grid; gap:8px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input type="text" id="poNama" class="form-input" placeholder="Nama Penuh">
+            <input type="tel" id="poTel" class="form-input" placeholder="No. WhatsApp">
+          </div>
+          <select id="poLokasi" class="form-input">
+            <option value="Semenanjung (RM29)">Set Kotak + Pos Semenanjung (RM29)</option>
+            <option value="Sabah & Sarawak (RM35)">Set Kotak + Pos Sabah &amp; Sarawak (RM35)</option>
+          </select>
+          <button type="button" class="secondary-btn" style="margin-top:2px;" onclick="hantarPreorderWa()">📲 Tempah Slot Awal via WhatsApp</button>
+        </div>
+      </div>
+
+    </div>
+    <div class="footer">© 2026 Kasih Kit • Cipta Kenangan Bermakna</div>
+  </div>
+
+  <!-- KANVAS TERSEMBUNYI UNTUK LUKIS GAMBAR & QR -->
+  <div id="hiddenQrHolder" style="display:none;"></div>
+  <canvas id="balangCanvas" width="720" height="1080" style="display:none;"></canvas>
+
+  <!-- MODAL PENTAS INTERAKTIF PENERIMA QR -->
+  <div id="pentasModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="tile-label">KEJUTAN UNTUK AWAK</div>
+      <div id="pentasTajuk" class="tile-title" style="margin-bottom:14px;">Titipan Khas ✨</div>
+
+      <!-- KAPSUL MASA TERKUNCI -->
+      <div id="viewKapsulTerkunci" style="display:none; padding:14px 0;">
+        <div style="font-size:2.6rem; margin-bottom:8px;">⏳</div>
+        <p class="tile-text" style="margin-bottom:8px;">Kapsul masa ini masih dikunci! Ia hanya boleh dibuka bermula pada tarikh:</p>
+        <div id="paparTarikhKunci" style="font-size:1.1rem; font-weight:800; color:#F3D078; margin-bottom:16px;"></div>
+        <button type="button" class="secondary-btn" onclick="tutupPentas()">Tutup</button>
+      </div>
+
+      <!-- AKSI 1: BIRTHDAY (TIUP LILIN) -->
+      <div id="aksiBirthday" style="display:none; padding:12px 0;">
+        <div id="apiLilin" class="candle-flame"></div>
+        <div style="width:14px; height:48px; background:linear-gradient(#F4EFE6, #D6C7B2); margin:0 auto 14px; border-radius:4px;"></div>
+        <p class="tile-text" style="margin-bottom:14px;">Buat hajat dalam hati, kemudian tekan butang di bawah untuk tiup lilin! 🎂</p>
+        <button type="button" class="primary-btn" onclick="tiupLilinSekarang()">🌬️ Tiup Lilin Sekarang</button>
+      </div>
+
+      <!-- AKSI 2: ANNIVERSARY (KETUK HATI) -->
+      <div id="aksiAnniversary" style="display:none; padding:12px 0;">
+        <div id="ikonHatiKetuk" class="heart-btn" onclick="ketukHatiAksi()">💛</div>
+        <div id="bakiKetukTeks" style="font-size:0.9rem; font-weight:700; color:#F3D078; margin:10px 0 6px;">Baki ketukan: 5 kali lagi</div>
+        <p class="tile-text">Ketuk hati emas di atas untuk membuka kunci ucapan rahsia!</p>
+      </div>
+
+      <!-- AKSI 3: KONVO (GORES KAD) -->
+      <div id="aksiKonvo" style="display:none; padding:12px 0;">
+        <p class="tile-text" style="margin-bottom:10px;">Gores lapisan emas di bawah dengan jari awak ✨</p>
+        <canvas id="scratchCanvas" width="270" height="140" style="border-radius:14px; border:1px solid #E5B85C; touch-action:none; cursor:pointer;"></canvas>
+        <button type="button" class="secondary-btn" onclick="dedahUcapanSebenar()">✨ Buka Terus Ucapan</button>
+      </div>
+
+      <!-- PAPARAN UCAPAN TERBUKA -->
+      <div id="viewUcapanTerbuka" style="display:none; padding:10px 0;">
+        <div style="background:rgba(229,184,92,0.12); border:1px solid rgba(229,184,92,0.5); border-radius:16px; padding:18px 14px; margin-bottom:16px;">
+          <p id="isiUcapanSebenar" style="font-family:'Playfair Display', serif; font-size:1.15rem; color:#F4EFE6; line-height:1.6; margin-bottom:10px;"></p>
+          <div id="namaPengirimSebenar" style="font-size:0.84rem; font-weight:700; color:#F3D078;"></div>
+        </div>
+        <button type="button" class="primary-btn" onclick="tutupPentas()">✨ Cipta Kad Kejutan Awak Pula</button>
+      </div>
+
+    </div>
+  </div>
   <script>
     const SELLER_WHATSAPP = "601139517845";
-    
+
     const koleksiAyatSantai = {
       birthday: [
         "Selamat hari jadi! Semoga makin berusia makin kaya, makin tenang & makin murah rezeki 🎂✨",
@@ -195,7 +290,7 @@
         "Selamat berkonvo! Ini baru permulaan untuk langkah besar awak selepas ni 🚀🎓"
       ]
     };
-    
+
     const infoSampul = {
       birthday: {
         tajuk: "🎂 KEJUTAN HARI JADI KHAS",
@@ -213,10 +308,9 @@
         teaser: (n) => `“Ada kad kejayaan khas daripada ${n} untuk awak... Gores lapisan emas di dalam untuk lihat ucapan penuh!”`
       }
     };
-    
-    let indeksAyat = -1,
-      bakiKetuk = 5;
-    
+
+    let indeksAyat = -1, bakiKetuk = 5;
+
     function triggerBungaRampai() {
       const items = ['🌸', '🌼', '🍃', '✨', '💛'];
       for (let i = 0; i < 25; i++) {
@@ -230,17 +324,12 @@
         setTimeout(() => el.remove(), 5500);
       }
     }
-    
-    function tukarTemaBalang() {
-      tarikAyatRawak();
-      kemasPreviewBalang();
-    }
-    
+
+    function tukarTemaBalang() { tarikAyatRawak(); kemasPreviewBalang(); }
     function tukarModHantar() {
       const mod = document.getElementById('modHantar').value;
       document.getElementById('tarikhBukaKapsul').style.display = (mod === 'kapsul') ? 'block' : 'none';
     }
-    
     function tarikAyatRawak() {
       const tema = document.getElementById('temaBalang').value;
       const senarai = koleksiAyatSantai[tema];
@@ -249,13 +338,11 @@
       indeksAyat = baru;
       document.getElementById('ayatBalang').value = senarai[baru];
     }
-    
     function kemasPreviewBalang() {
       const tema = document.getElementById('temaBalang').value;
       const nama = document.getElementById('namaPengirim').value.trim() || "Awak";
       document.getElementById('teksTeaserPreview').innerText = infoSampul[tema].teaser(nama);
     }
-    
     function dapatkanBakiKredit() {
       if (localStorage.getItem('kk_init') === null) {
         localStorage.setItem('kk_init', 'true');
@@ -263,7 +350,7 @@
       }
       return parseInt(localStorage.getItem('kk_kredit') || '0');
     }
-    
+
     function kemasPaparanKredit() {
       const baki = dapatkanBakiKredit();
       const badge = document.getElementById('statusKuotaBadge');
@@ -277,25 +364,25 @@
         badge.innerText = "🔒 0 Kredit (Tamat)";
       }
     }
-    
+
     function beliPekKredit(harga, kredit) {
       const msg = `Hai Kasih Kit! ✨ Saya nak beli *Pek ${kredit} Kredit Kad Kejutan (RM${harga})*. Mohon kod QR bayaran ya!`;
       window.open("https://wa.me" + SELLER_WHATSAPP + "?text=" + encodeURIComponent(msg), '_blank');
     }
-    
+
     function tebusKodKredit() {
       const kod = document.getElementById('inputKodVip').value.trim().toUpperCase();
       const kodDahGuna = JSON.parse(localStorage.getItem('kk_used_codes') || '[]');
       if (kodDahGuna.includes(kod)) { alert("Kod ini sudah ditebus pada peranti anda 🤍"); return; }
-      
+
       const skrg = new Date();
       const hariIni = skrg.getDate();
       const semalam = new Date(skrg.getTime() - 86400000).getDate();
-      
+
       let tambah = 0;
       if (kod === "KK5-" + hariIni || kod === "KK5-" + semalam) tambah = 3;
       else if (kod === "KK10-" + hariIni || kod === "KK10-" + semalam) tambah = 10;
-      
+
       if (tambah > 0) {
         kodDahGuna.push(kod);
         localStorage.setItem('kk_used_codes', JSON.stringify(kodDahGuna));
@@ -306,7 +393,7 @@
         alert(`Berjaya! +${tambah} Kredit ditambah ✨`);
       } else { alert("Kod tidak sah atau sudah tamat tempoh 🤍"); }
     }
-    
+
     function hantarPreorderWa() {
       const nama = document.getElementById('poNama').value.trim();
       const tel = document.getElementById('poTel').value.trim();
@@ -315,7 +402,8 @@
       const msg = `*PRE-ORDER SET KOTAK KASIH KIT (BATCH 1)* 🎈\n\nNama: ${nama}\nNo Tel: ${tel}\nPakej: ${lokasi}\n\n_(Saya nak tempah slot awal & tebus percuma 10 Kredit Digital ya ✨)_`;
       window.open("https://wa.me" + SELLER_WHATSAPP + "?text=" + encodeURIComponent(msg), '_blank');
     }
-        function janaDanKongsiGambar() {
+
+    function janaDanKongsiGambar() {
       const baki = dapatkanBakiKredit();
       if (baki <= 0) { kemasPaparanKredit(); return; }
 
@@ -418,7 +506,6 @@
         }, 'image/png');
       }, 300);
     }
-
     function lukisTeksBerbaris(ctx, text, x, y, maxWidth, lineHeight) {
       const words = text.split(' ');
       let line = '';
