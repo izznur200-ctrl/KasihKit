@@ -3,405 +3,463 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kasih Kit — Balang Kunang-Kunang Live &amp; QR</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <title>Kasih Kit — Set Kesyukuran &amp; Kejutan DIY</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9' fill='%23E5B85C'/></svg>">
   <link href="https://googleapis.com" rel="stylesheet">
-<script src="https://cloudflare.com"></script>
-
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
     body {
-      background: #0B0806; color: #F4EFE6; font-family: 'Plus Jakarta Sans', sans-serif;
-      min-height: 100vh; display: flex; justify-content: center; padding: 20px 14px 40px;
+      background-color: #0B0806; color: #F4EFE6; font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh; display: flex; justify-content: center; padding: 24px 16px 50px;
+      line-height: 1.55; overflow-x: hidden; font-size: 15px;
     }
-    .wrapper { width: 100%; max-width: 520px; }
-    .card {
-      background: #140F0B; border: 1.5px solid rgba(229, 184, 92, 0.45);
-      border-radius: 22px; padding: 20px; margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    .wrapper { width: 100%; max-width: 820px; position: relative; }
+    .firefly {
+      position: fixed; width: 4px; height: 4px; background: #F3D078; border-radius: 50%;
+      box-shadow: 0 0 10px 2px rgba(243, 208, 120, 0.75); opacity: 0; pointer-events: none;
+      animation: floatLight 8s infinite ease-in-out; z-index: 1;
     }
-    .tag {
-      display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 2px;
-      color: #E5B85C; padding: 4px 10px; border: 1px solid rgba(229,184,92,0.4);
-      border-radius: 20px; margin-bottom: 8px;
+    @keyframes floatLight {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      30% { opacity: 0.85; } 70% { opacity: 0.6; }
+      100% { transform: translateY(-180px) scale(1.2); opacity: 0; }
     }
-    h1 { font-family: 'Playfair Display', serif; font-size: 1.65rem; color: #F3D078; margin-bottom: 6px; }
-    p { font-size: 0.86rem; color: #C9BFA9; line-height: 1.5; }
-    .input {
-      width: 100%; padding: 11px 13px; background: #0A0705;
-      border: 1px solid rgba(229,184,92,0.35); border-radius: 10px;
-      color: #F4EFE6; font-family: inherit; font-size: 0.88rem; margin-top: 8px; outline: none;
+    .petal { position: fixed; top: -30px; pointer-events: none; z-index: 9999; animation: fallPetal linear forwards; }
+    @keyframes fallPetal {
+      0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+      50% { transform: translateY(50vh) rotate(180deg) translateX(18px); opacity: 0.95; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(-15px); opacity: 0; }
     }
-    .input:focus { border-color: #E5B85C; }
-    .btn {
-      width: 100%; padding: 13px; margin-top: 12px; border: none; border-radius: 12px;
+
+    /* BENTO GRID SYSTEM */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    @media (min-width: 720px) {
+      .bento-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .bento-card {
+      background: #140F0B;
+      background-image: linear-gradient(145deg, rgba(255, 248, 235, 0.04), rgba(20, 15, 11, 0.85));
+      border: 1px solid rgba(229, 184, 92, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .bento-card.clickable { cursor: pointer; }
+    .bento-card.clickable:hover { transform: translateY(-3px); border-color: #E5B85C; background: rgba(229, 184, 92, 0.09); }
+
+    /* Span Classes */
+    .span-2 { grid-column: span 2; }
+    .span-full { grid-column: 1 / -1; }
+    @media (min-width: 720px) {
+      .md-span-2 { grid-column: span 2; }
+      .md-span-3 { grid-column: span 3; }
+      .md-span-4 { grid-column: span 4; }
+    }
+
+    /* Hero Bento Tile */
+    .hero-tile {
+      background-image: radial-gradient(circle at top right, rgba(229, 184, 92, 0.22), transparent 60%);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .brand-tag {
+      display: inline-block; width: fit-content; font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px;
+      color: #E5B85C; text-transform: uppercase; padding: 4px 10px;
+      border: 1px solid rgba(229, 184, 92, 0.4); border-radius: 20px; margin-bottom: 10px;
+      background: rgba(229, 184, 92, 0.1);
+    }
+    .hero-tile h1 {
+      font-family: 'Playfair Display', serif; font-size: 1.85rem; color: #F3D078;
+      line-height: 1.2; margin-bottom: 8px;
+    }
+    .hero-tile p { font-size: 0.9rem; color: #C9BFA9; margin-bottom: 14px; }
+    .hero-btn {
+      display: inline-block; text-align: center; padding: 12px 18px;
       background: linear-gradient(135deg, #E5B85C, #C89B3C); color: #140F0B;
-      font-weight: 800; font-size: 0.94rem; cursor: pointer;
+      border-radius: 12px; font-weight: 800; font-size: 0.9rem; text-decoration: none;
     }
-    .btn-outline {
-      width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #E5B85C;
-      border-radius: 12px; background: rgba(229,184,92,0.12); color: #F3D078;
-      font-weight: 700; font-size: 0.85rem; cursor: pointer;
+
+    /* Image Bento Tile */
+    .img-tile { padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+    .img-pair { display: flex; gap: 8px; height: 100%; }
+    .img-pair div { flex: 1; text-align: center; }
+    .img-pair img {
+      width: 100%; height: 155px; object-fit: cover; border-radius: 14px;
+      border: 1px solid rgba(229, 184, 92, 0.35);
     }
-    .modal {
-      display: none; position: fixed; inset: 0; background: rgba(8,6,4,0.97);
-      z-index: 999; justify-content: center; align-items: center; padding: 16px;
+    .img-cap { font-size: 0.74rem; color: #C9BFA9; margin-top: 4px; font-style: italic; }
+
+    /* Tile Typography */
+    .tile-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; color: #E5B85C; text-transform: uppercase; margin-bottom: 6px; }
+    .tile-title { font-size: 0.98rem; font-weight: 700; color: #F4EFE6; margin-bottom: 6px; }
+    .tile-text { font-size: 0.84rem; color: #C9BFA9; line-height: 1.5; }
+    .kit-mini { list-style: none; font-size: 0.84rem; color: #EAE2D3; }
+    .kit-mini li { margin-bottom: 5px; }
+
+    /* Price & Order Bento Tile */
+    .order-tile {
+      background: linear-gradient(145deg, rgba(229, 184, 92, 0.14), rgba(20, 15, 11, 0.92));
+      border: 1.5px solid rgba(229, 184, 92, 0.55);
     }
-    .modal.active { display: flex; }
+    .price-tag { font-size: 1.45rem; font-weight: 800; color: #F3D078; margin: 4px 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+    @media (min-width: 720px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+    .form-input {
+      width: 100%; padding: 11px 13px; background: rgba(10, 7, 5, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 10px;
+      color: #F4EFE6; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; outline: none;
+    }
+    .form-input:focus { border-color: #E5B85C; }
+    .primary-btn {
+      width: 100%; padding: 13px; background: linear-gradient(135deg, #E5B85C, #C89B3C);
+      color: #140F0B; border: none; border-radius: 11px; font-weight: 800; cursor: pointer; font-size: 0.95rem;
+      margin-top: 4px;
+    }
+    .footer { text-align: center; margin-top: 20px; font-size: 0.8rem; color: #8C806E; }
+
+    /* Modal */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10, 7, 5, 0.92); backdrop-filter: blur(8px); justify-content: center;
+      align-items: center; padding: 20px 16px; z-index: 999;
+    }
+    .modal-overlay.active { display: flex; }
     .modal-box {
-      background: #140F0B; border: 1.5px solid #E5B85C; border-radius: 24px;
-      padding: 20px 16px; width: 100%; max-width: 390px; text-align: center;
+      background: #1B130E; border: 1.5px solid #E5B85C; border-radius: 20px; padding: 22px 18px;
+      max-width: 420px; width: 100%; color: #F4EFE6;
     }
-    #liveJarCanvas {
-      border-radius: 20px; border: 1px solid rgba(229,184,92,0.35);
-      background: #080604; display: block; margin: 10px auto; touch-action: none; cursor: pointer;
+    .modal-box h2 { font-family: 'Playfair Display', serif; color: #F3D078; font-size: 1.25rem; margin-bottom: 10px; }
+    .modal-body { font-size: 0.92rem; color: #EAE2D3; margin-bottom: 14px; white-space: pre-line; line-height: 1.65; }
+    .teaser-lock-note {
+      background: rgba(212, 175, 55, 0.1); border-left: 2px solid #E5B85C; padding: 10px 12px;
+      border-radius: 10px; font-size: 0.82rem; color: #F3D078; margin-bottom: 16px;
+    }
+    .modal-actions { display: flex; gap: 10px; }
+    .shuffle-modal-btn {
+      flex: 1.3; padding: 11px; background: rgba(229, 184, 92, 0.18); border: 1.5px solid #E5B85C;
+      color: #F3D078; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.88rem;
+    }
+    .close-btn {
+      flex: 1; padding: 11px; background: rgba(245, 235, 220, 0.08); color: #EAE2D3;
+      border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
+  <div class="firefly" style="left: 12%; top: 30%; animation-delay: 0s;"></div>
+  <div class="firefly" style="left: 85%; top: 25%; animation-delay: 2s;"></div>
+  <div class="firefly" style="left: 20%; top: 75%; animation-delay: 4s;"></div>
+  <div class="firefly" style="left: 78%; top: 68%; animation-delay: 1.5s;"></div>
+
   <div class="wrapper">
-    <div class="card">
-      <div class="tag">KASIH KIT • BALANG LIVE</div>
-      <h1>Titipkan Balang Cahaya &amp; Kunang-Kunang Live ✨</h1>
-      <p>Jana gambar balang bercahaya berserta Kod QR selamat. Apabila penerima mengimbas QR pada gambar, mereka akan membuka <b>Balang Kunang-Kunang Live</b> yang interaktif!</p>
+    <div class="bento-grid">
+      <!-- PETAK 1: HERO -->
+      <div class="bento-card hero-tile span-2 md-span-2">
+        <div class="brand-tag">KASIH KIT</div>
+        <h1>Ruang Aliran Sanubari ✨</h1>
+        <p>Set Kesyukuran, Doa &amp; Kejutan DIY. Satu kotak lengkap untuk raikan 3 momen bermakna.</p>
+        <a href="#borangTempah" class="hero-btn" onclick="triggerBungaRampai()">Tempah Set Kasih Kit ✨</a>
+      </div>
+
+      <!-- PETAK 2: GAMBAR PRODUK -->
+      <div class="bento-card img-tile span-2 md-span-2">
+        <div class="img-pair">
+          <div>
+            <img src="kotak-tertutup.jpg" alt="Kotak Tertutup" onerror="this.style.display='none'">
+            <div class="img-cap">✨ Kotak Eksklusif</div>
+          </div>
+          <div>
+            <img src="kotak-terbuka.jpg" alt="Kotak Terbuka" onerror="this.style.display='none'">
+            <div class="img-cap">🎈 Kelengkapan Penuh</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PETAK 3: KELENGKAPAN + BUTANG TEASER QR -->
+      <div class="bento-card span-2 md-span-2" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="tile-label">📦 Kelengkapan Dalam 1 Set</div>
+          <ul class="kit-mini">
+            <li>✨ <b>Lampu Fairy Lights 3m</b> (Warm White)</li>
+            <li>🎈 <b>Belon Foil:</b> Huruf 'HAPPY BIRTHDAY', 1 Mahkota, 3 Hati &amp; 2 Bintang</li>
+            <li>🥂 <b>Belon Getah:</b> 40 Belon Metalik (Emas &amp; Perak) + 5 Konfeti</li>
+            <li>🛠️ <b>Aksesori:</b> Pam tangan, glue dots, alat ikat &amp; reben</li>
+            <li>💌 <b>Stiker QR Ruang Sanubari:</b> Koleksi doa, Pelita Cahaya &amp; Kapsul Masa</li>
+          </ul>
+        </div>
+        <button type="button" onclick="openTeaserHub()" style="margin-top:12px; width:100%; padding:10px 12px; background:rgba(229,184,92,0.16); border:1px solid #E5B85C; color:#F3D078; border-radius:10px; font-weight:700; font-size:0.85rem; cursor:pointer;">
+🕯️ Nyalakan Pelita & Rasa Suasana Sanubari ✨
+        </button>
+      </div>
+
+      <!-- PETAK 4: QUOTE & IDEA 3 SAMBUTAN -->
+      <div class="bento-card span-2 md-span-2" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="tile-label">💡 1 Set, Pelbagai Suasana</div>
+          <div class="tile-text" style="font-family:'Playfair Display', serif; font-style:italic; color:#EFE7D6; font-size:0.95rem;">
+            "Setiap detik bermakna layak disyukuri dengan tenang. Nyalakan cahaya hangat di ruang awak dan raikan momen ini."
+          </div>
+        </div>
+        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed rgba(229,184,92,0.3); font-size:0.82rem; color:#F3D078;">
+          ✨ Sesuai untuk kejutan <b>Hari Jadi</b>, <b>Raja Sehari &amp; Kasih</b>, atau <b>Kejayaan &amp; Syukur</b>—belon foil boleh dikempiskan guna straw untuk simpanan semula!
+        </div>
+      </div>
+
+      <!-- PETAK 5: HARGA & BORANG TEMPAHAN -->
+      <div class="bento-card order-tile span-full" id="borangTempah">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <div>
+            <div class="tile-label">✨ Set Lengkap Kasih Kit (LED 3M)</div>
+            <div class="tile-title" style="font-family:'Playfair Display', serif; font-size:1.25rem; color:#F3D078;">🎁 Tempah Set Kasih Kit</div>
+            <div class="tile-text">Siap pos &amp; pembungkusan — kami urus pos, awak urus sambutan ✨</div>
+          </div>
+          <div style="background:rgba(10,7,5,0.6); padding:10px 14px; border-radius:12px; border:1px dashed rgba(229,184,92,0.4);">
+            <div style="font-size:0.72rem; color:#E5B85C; font-weight:700;">HARGA SIAP POS</div>
+            <div class="price-tag">RM45 <span style="font-size:0.8rem; color:#EAE2D3;">(SM)</span> • RM52 <span style="font-size:0.8rem; color:#EAE2D3;">(SS)</span></div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <input type="text" id="custName" class="form-input" placeholder="Nama Penuh Penerima *">
+          <input type="tel" id="custPhone" class="form-input" placeholder="No. Telefon (Contoh: 012-3456789) *">
+
+          <select id="custRegion" class="form-input" onchange="kiraJumlahHarga()">
+            <option value="45">📍 Semenanjung Malaysia (RM45 / set)</option>
+            <option value="52">✈️ Sabah &amp; Sarawak (RM52 / set)</option>
+          </select>
+
+          <select id="custQty" class="form-input" onchange="kiraJumlahHarga()">
+            <option value="1">📦 1 Set Kasih Kit</option>
+            <option value="2">📦 2 Set Kasih Kit (Jimat Pos!)</option>
+            <option value="3">📦 3 Set Kasih Kit</option>
+          </select>
+
+          <textarea id="custAddress" class="form-input" rows="2" placeholder="Alamat Penuh &amp; Poskod *" style="grid-column: 1 / -1;"></textarea>
+
+          <input type="text" id="custPromo" class="form-input" oninput="kiraJumlahHarga()" placeholder="Kod Diskaun (Jika ada)" style="text-transform: uppercase;">
+
+          <div style="background:rgba(229,184,92,0.12); border:1px dashed #E5B85C; border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.82rem; color:#C9BFA9;">Jumlah Siap Pos:</span>
+            <span id="liveTotalText" style="font-size:1.15rem; font-weight:800; color:#F3D078;">RM45</span>
+          </div>
+
+          <button type="button" id="submitOrderBtn" class="primary-btn" style="grid-column: 1 / -1;" onclick="sendToWhatsApp()">
+            Semak Slot &amp; Tempah di WhatsApp ✨
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <span class="tag" style="margin:0;">🕯️ CIPTA BALANG CAHAYA</span>
-        <span id="badgeKredit" style="font-size:0.75rem; color:#F3D078; font-weight:800;">🎁 Baki: 1 Percuma</span>
-      </div>
-
-      <!-- BORANG CIPTA -->
-      <div id="borangBalang">
-        <select id="temaPilih" class="input" onchange="tukarTema()">
-          <option value="birthday">🎂 Variasi 1: Birthday (Sentuh 3 Kunang Lilin)</option>
-          <option value="anniversary">👑 Variasi 2: Anniversary (Tangkap 5 Kunang Hati)</option>
-          <option value="konvo">🎓 Variasi 3: Konvo &amp; Syukur (Lap Kabus Kaca)</option>
-        </select>
-
-        <input type="text" id="namaPengirim" class="input" placeholder="Nama Awak (Contoh: Izz) *" maxlength="22" oninput="kemasTeaser()">
-
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
-          <span style="font-size:0.78rem; color:#C9BFA9;">Ucapan rahsia dalam balang (maks 160 huruf):</span>
-          <button type="button" onclick="ayatRawak()" style="background:rgba(229,184,92,0.18); border:1px solid #E5B85C; color:#F3D078; padding:3px 9px; border-radius:8px; font-size:0.74rem; font-weight:700; cursor:pointer;">🎲 Rawak</button>
-        </div>
-        <textarea id="ucapanInput" class="input" rows="2" maxlength="160" placeholder="Tulis ucapan penuh awak di sini *">Selamat hari jadi! Semoga makin berusia makin kaya, makin tenang &amp; makin murah rezeki 🎂✨</textarea>
-
-        <div style="background:#0A0705; border:1px dashed rgba(229,184,92,0.5); border-radius:14px; padding:12px; margin-top:12px; text-align:center;">
-          <div style="font-size:0.68rem; color:#E5B85C; letter-spacing:1.5px; margin-bottom:4px;">🤫 TEKS ATAS GAMBAR BALANG</div>
-          <p id="teaserPreview" style="font-family:'Playfair Display', serif; font-style:italic; font-size:0.86rem; color:#F4EFE6;">“Ada 3 kunang-kunang lilin hari jadi daripada Awak... Sentuh semua kunang di skrin live untuk buka doa sebenar!”</p>
-        </div>
-
-        <button type="button" class="btn" onclick="janaGambarBalangQR()">📲 Jana &amp; Kongsi Gambar Balang + QR ✨</button>
-      </div>
-
-      <!-- SKRIN TAMAT KREDIT -->
-      <div id="skrinKunci" style="display:none; text-align:center; padding:12px 0;">
-        <p style="color:#F3D078; font-weight:700; margin-bottom:8px;">🔒 Kuota Percuma Sudah Tamat</p>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button type="button" class="btn-outline" style="margin:0;" onclick="beliKredit(5, 3)">⚡ 3 Kredit — RM5</button>
-          <button type="button" class="btn" style="margin:0; padding:10px; font-size:0.85rem;" onclick="beliKredit(10, 10)">👑 10 Kredit — RM10</button>
-        </div>
-        <div style="display:flex; gap:6px; margin-top:12px;">
-          <input type="text" id="kodVip" class="input" style="margin:0; text-transform:uppercase;" placeholder="Masukkan Kod VIP">
-          <button type="button" onclick="tebusKod()" style="padding:0 16px; background:#E5B85C; color:#140F0B; border:none; border-radius:10px; font-weight:800; cursor:pointer;">Tebus</button>
-        </div>
-      </div>
-    </div>
-
-    <p style="text-align:center; font-size:0.75rem; color:#8C806E;">© 2026 Kasih Kit • Ruang Aliran Sanubari</p>
+    <div class="footer">© Kasih Kit — Ruang Aliran Sanubari</div>
   </div>
 
-  <!-- KANVAS TERSEMBUNYI UNTUK LUKIS GAMBAR BALANG + QR -->
-  <div id="qrHidden" style="display:none;"></div>
-  <canvas id="exportCanvas" width="760" height="1100" style="display:none;"></canvas>
+  <!-- MODAL TEASER: DEMO BALANG WATIKAH -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="font-size:0.72rem; letter-spacing:2px; color:#E5B85C; font-weight:700; margin-bottom:4px;">SNEAK PEEK RUANG SANUBARI</div>
+      <h2>✨ Cuba Rasa Cipta Watikah</h2>
+      <p style="font-size:0.84rem; color:#C9BFA9; margin-bottom:12px;">Taip 1 baris ucapan di bawah untuk tengok macam mana <b>Balang Cahaya QR</b> terhasil buat insan tersayang:</p>
 
-  <!-- MODAL PENTAS BALANG KUNANG-KUNANG LIVE (BILA PENERIMA SCAN QR) -->
-  <div id="modalLive" class="modal">
-    <div class="modal-box">
-      <div class="tag" style="margin-bottom:4px;">BALANG CAHAYA LIVE</div>
-      <h2 id="tajukLive" style="font-family:'Playfair Display', serif; font-size:1.25rem; color:#F3D078;">Titipan Khas ✨</h2>
-      <p id="arahanLive" style="font-size:0.82rem; color:#E5B85C; margin-top:4px;">Sentuh 3 kunang-kunang bercahaya di dalam balang!</p>
+      <input type="text" id="demoMsgInput" class="form-input" maxlength="60" placeholder="Contoh: Selamat hari jadi sayang, semoga bahagia..." style="margin-bottom:10px;">
+      <button type="button" onclick="janaDemoBalang()" class="primary-btn" style="margin-bottom:12px; font-size:0.88rem;">🪄 Lihat Pratonton Balang</button>
 
-      <!-- KANVAS ANIMASI KUNANG-KUNANG LIVE -->
-      <canvas id="liveJarCanvas" width="310" height="390"></canvas>
-
-      <!-- KOTAK UCAPAN TERBUKA -->
-      <div id="kotakUcapanLive" style="display:none; background:rgba(229,184,92,0.12); border:1px solid #E5B85C; border-radius:14px; padding:14px; margin-top:8px;">
-        <p id="teksUcapanLive" style="font-family:'Playfair Display', serif; font-size:1.05rem; color:#F4EFE6; margin-bottom:8px;"></p>
-        <div id="pengirimLive" style="font-size:0.8rem; font-weight:700; color:#F3D078;"></div>
+      <div id="demoPreviewBox" style="display:none; text-align:center; margin-bottom:12px;">
+        <canvas id="demoCanvas" width="400" height="460" style="width:100%; max-width:250px; border-radius:14px; border:1px solid #E5B85C;"></canvas>
       </div>
 
-      <button type="button" id="btnBukaTerus" class="btn-outline" onclick="dedahLive()">✨ Buka Terus Ucapan</button>
-      <button type="button" id="btnTutupLive" class="btn" style="display:none;" onclick="tutupLive()">✨ Cipta Balang Awak Pula</button>
+      <div class="teaser-lock-note">
+        🔒 <i>Ini hanyalah pratonton. Penjanaan <b>Kod QR Hidup</b>, <b>Pelita Piano</b> &amp; <b>Kapsul Masa</b> dibuka penuh melalui Stiker QR di dalam kotak Kasih Kit.</i>
+      </div>
+
+      <div class="modal-actions">
+        <a href="#borangTempah" onclick="closeModal(); triggerBungaRampai();" class="shuffle-modal-btn" style="text-align:center; text-decoration:none;">🎁 Tempah Kit</a>
+        <button type="button" class="close-btn" onclick="closeModal()">Tutup</button>
+      </div>
     </div>
   </div>
+
   <script>
-    const SELLER_WA = "601139517845";
-
-    const ayatKoleksi = {
-      birthday: [
-        "Selamat hari jadi! Semoga makin berusia makin kaya, makin tenang & makin murah rezeki 🎂✨",
-        "Happy Birthday! Sentuh semua cahaya doa ni—semoga impian tahun ni terus jadi nyata 🕯️💛",
-        "Tahniah sebab berjaya bertahan setahun lagi dengan hebat! Hari ni hari awak, enjoy puas-puas 🎉🤍"
-      ],
-      anniversary: [
-        "Happy Anniversary! Terima kasih sebab masih sabar melayan perangai saya sampai hari ni 👑❤️",
-        "Setiap kunang-kunang ni bawa doa supaya kita kekal bahagia sampai ke tua ✨🌸",
-        "Tak perlu sambutan mewah, cukup ada awak di sisi pun dah rasa paling bertuah 💛"
-      ],
-      konvo: [
-        "Tahniah graduan! Segala penat lelah berjaga malam akhirnya terbayar dengan kejayaan hari ni 🎓✨",
-        "Lap kaca balang ni sampai bersih—macam tulah bersihnya rekod kejayaan awak! Bangga 👏💛",
-        "Selamat berkonvo! Ini baru permulaan untuk langkah besar awak selepas ni 🚀🎓"
-      ]
-    };
-
-    const temaConfig = {
-      birthday: {
-        tajuk: "🎂 BALANG DOA HARI JADI",
-        arahan: "Sentuh 3 kunang-kunang lilin emas di dalam balang!",
-        teaser: (n) => `“Ada 3 kunang-kunang lilin hari jadi daripada ${n}... Sentuh semua kunang di skrin live untuk buka doa sebenar!”`,
-        warna: "#FFB703", jumlah: 3
+    const SELLER_WHATSAPP = "601139517845";
+    const GOOGLE_SHEET_WEBHOOK_URL = "TAMPAL_URL_GOOGLE_APPS_SCRIPT_AWAK_DI_SINI";
+    let currentCategory = "";
+    let lastIndex = -1;
+    
+    function triggerBungaRampai() {
+      const items = ['🌸', '🌼', '🍃', '✨', '💛'];
+      for (let i = 0; i < 25; i++) {
+        const el = document.createElement('div');
+        el.className = 'petal';
+        el.innerText = items[Math.floor(Math.random() * items.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (Math.random() * 10 + 13) + 'px';
+        el.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+        el.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5500);
+      }
+    }
+    
+    const contentData = {
+      hari_jadi: {
+        title: "🎂 Meraikan Hari Jadi",
+        quotes: [
+          "Tak mengapa kalau detik istimewa awak disambut dalam suasana tenang tanpa sorakan ramai, sebab Tuhan sentiasa nampak setiap langkah kecil yang awak usahakan.\n\nHari ni bukan tentang siapa yang paling riuh meraikan, tapi tanda syukur sebab awak masih berdiri teguh dan menang lawan ujian dalam diam.",
+          "Penat kejar garis masa sampai terlupa hargai diri sendiri? Berhenti sekejap daripada bandingkan perjalanan awak dengan sesiapa.\n\nSetiap bunga mekar pada musimnya sendiri, dan hari ni cukup untuk awak cakap: Alhamdulillah, aku dah bertahan sejauh ni dengan hebat."
+        ]
       },
-      anniversary: {
-        tajuk: "👑 BALANG KASIH & SANUBARI",
-        arahan: "Tangkap & sentuh 5 kunang-kunang cinta di dalam balang!",
-        teaser: (n) => `“${n} menyimpan 5 cahaya rahsia kasih di dalam balang ini... Tangkap semua kunang di skrin live untuk membukanya!”`,
-        warna: "#FF758F", jumlah: 5
+      raja_kasih: {
+        title: "👑 Meraikan Raja Sehari & Kasih",
+        quotes: [
+          "Setiap pertemuan yang baik adalah rezeki yang sangat bernilai. Dalam dunia yang serba pantas ni, ada pasangan atau insan yang sudi faham tanpa menghakimi adalah anugerah yang mahal.\n\nHargailah ikatan ni selagi masih depan mata.",
+          "Cinta dan ikatan yang paling tenang bukanlah yang paling riuh ditunjuk pada orang, tapi yang saling mendoakan kebaikan dalam diam.\n\nSemoga setiap kenangan yang dibina bersama sentiasa dijaga dalam rahmat dan kebahagiaan."
+        ]
       },
-      konvo: {
-        tajuk: "🎓 BALANG KEJAYAAN & SYUKUR",
-        arahan: "Gosok kabus cahaya pada kaca balang dengan jari awak!",
-        teaser: (n) => `“Ada bingkisan tahniah khas daripada ${n}... Lap kabus emas pada kaca balang live untuk lihat ucapan penuh!”`,
-        warna: "#F3D078", jumlah: 12
+      kejayaan: {
+        title: "🎓 Meraikan Kejayaan & Syukur",
+        quotes: [
+          "Sibuk kejar rezeki dan urusan harian selalu buat kita lupa yang mak dan ayah juga makin meniti usia.\n\nHari ni, luangkan masa dengan mereka walau sekejap—sebab suara dan doa merekalah yang selama ni jadi perisai perjalanan hidup awak.",
+          "Dalam setiap pencapaian dan pertambahan usia kita, tersimpan pengorbanan seorang ibu yang pernah bertarung nyawa dan seorang ayah yang menahan lelah tanpa keluh.\n\nHadiahkanlah doa keampunan dan perhatian tulus buat insan yang paling banyak memberi tanpa minta balasan."
+        ]
       }
     };
-
-    function tukarTema() { ayatRawak(); kemasTeaser(); }
-    function ayatRawak() {
-      const t = document.getElementById('temaPilih').value;
-      const list = ayatKoleksi[t];
-      document.getElementById('ucapanInput').value = list[Math.floor(Math.random() * list.length)];
-    }
-    function kemasTeaser() {
-      const t = document.getElementById('temaPilih').value;
-      const n = document.getElementById('namaPengirim').value.trim() || "Awak";
-      document.getElementById('teaserPreview').innerText = temaConfig[t].teaser(n);
+    
+        function openTeaserHub() {
+      const demoBox = document.getElementById('demoPreviewBox');
+      if (demoBox) demoBox.style.display = 'none';
+      document.body.style.overflow = 'hidden';
+      document.getElementById('modalOverlay').classList.add('active');
     }
 
-    function getKredit() {
-      if (localStorage.getItem('kk_live_init') === null) {
-        localStorage.setItem('kk_live_init', '1');
-        localStorage.setItem('kk_live_kredit', '1');
-      }
-      return parseInt(localStorage.getItem('kk_live_kredit') || '0');
+    
+    function openQuoteView(key) {
+      currentCategory = key;
+      const data = contentData[key];
+      if (!data) return;
+      document.getElementById('modalTitle').innerText = data.title;
+      let randIdx = Math.floor(Math.random() * data.quotes.length);
+      lastIndex = randIdx;
+      document.getElementById('modalBody').innerText = data.quotes[randIdx];
+      document.getElementById('teaserHubView').style.display = 'none';
+      document.getElementById('teaserQuoteView').style.display = 'block';
     }
-    function kemasKredit() {
-      const baki = getKredit();
-      document.getElementById('borangBalang').style.display = baki > 0 ? 'block' : 'none';
-      document.getElementById('skrinKunci').style.display = baki > 0 ? 'none' : 'block';
-      document.getElementById('badgeKredit').innerText = baki > 0 ? `⚡ Baki: ${baki} Kredit` : "🔒 0 Kredit";
+    
+    function backToTeaserHub() {
+      document.getElementById('teaserQuoteView').style.display = 'none';
+      document.getElementById('teaserHubView').style.display = 'block';
     }
-    function beliKredit(rm, k) {
-      const msg = `Hai Kasih Kit! ✨ Saya nak beli *Pek ${k} Kredit Balang Live (RM${rm})*. Mohon kod QR bayaran ya!`;
-      window.open("https://wa.me" + SELLER_WA + "?text=" + encodeURIComponent(msg), '_blank');
-    }
-    function tebusKod() {
-      const kod = document.getElementById('kodVip').value.trim().toUpperCase();
-      const used = JSON.parse(localStorage.getItem('kk_live_used') || '[]');
-      if (used.includes(kod)) { alert("Kod sudah ditebus 🤍"); return; }
-      const d = new Date().getDate();
-      let add = (kod === "KK5-" + d) ? 3 : (kod === "KK10-" + d) ? 10 : 0;
-      if (add > 0) {
-        used.push(kod);
-        localStorage.setItem('kk_live_used', JSON.stringify(used));
-        localStorage.setItem('kk_live_kredit', (getKredit() + add).toString());
-        document.getElementById('kodVip').value = "";
-        kemasKredit();
-        alert(`Berjaya! +${add} Kredit ditambah ✨`);
-      } else { alert("Kod tidak sah 🤍"); }
-    }
-    function lukisBalangAsas(ctx, w, h, topY, jarW, jarH) {
-      const cx = w / 2;
-      ctx.fillStyle = "#8C6239";
-      ctx.fillRect(cx - 55, topY - 26, 110, 22);
-      ctx.strokeStyle = "rgba(243, 208, 120, 0.75)";
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(cx - 68, topY - 8, 136, 14);
-      ctx.fillStyle = "rgba(255, 248, 235, 0.06)";
-      ctx.fillRect(cx - jarW / 2, topY + 6, jarW, jarH);
-      ctx.strokeRect(cx - jarW / 2, topY + 6, jarW, jarH);
-    }
-
-    function janaGambarBalangQR() {
-      const baki = getKredit();
-      if (baki <= 0) { kemasKredit(); return; }
-      const t = document.getElementById('temaPilih').value;
-      const p = document.getElementById('namaPengirim').value.trim();
-      const u = document.getElementById('ucapanInput').value.trim();
-      if (!p || !u) { alert("Isi Nama Awak dan Ucapan dahulu ya ✨"); return; }
-
-      const urlLive = `${window.location.origin}${window.location.pathname}?t=${t}&p=${encodeURIComponent(p)}&u=${encodeURIComponent(u)}`;
-      const qrBox = document.getElementById('qrHidden');
-      qrBox.innerHTML = "";
-      new QRCode(qrBox, { text: urlLive, width: 160, height: 160, colorDark: "#140F0B", colorLight: "#F4EFE6" });
+    
+    function shuffleCategoryQuote() {
+      const data = contentData[currentCategory];
+      if (!data || data.quotes.length <= 1) return;
+      const bodyEl = document.getElementById('modalBody');
+      bodyEl.style.opacity = 0;
       setTimeout(() => {
-        const c = document.getElementById('exportCanvas');
-        const ctx = c.getContext('2d');
-        const cfg = temaConfig[t];
-
-        ctx.fillStyle = "#0B0806";
-        ctx.fillRect(0, 0, 760, 1100);
-        ctx.strokeStyle = "rgba(229,184,92,0.5)";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(28, 28, 704, 1044);
-
-        ctx.fillStyle = "#E5B85C";
-        ctx.font = "bold 20px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(cfg.tajuk, 380, 82);
-
-        lukisBalangAsas(ctx, 760, 1100, 155, 500, 580);
-
-        const titik = [[220,240],[540,260],[200,450],[560,470],[250,650],[510,660],[380,210]];
-        titik.forEach(([kx, ky]) => {
-          const g = ctx.createRadialGradient(kx, ky, 2, kx, ky, 32);
-          g.addColorStop(0, "#FFFBE0");
-          g.addColorStop(0.4, cfg.warna);
-          g.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(kx, ky, 32, 0, Math.PI * 2); ctx.fill();
-        });
-
-        ctx.fillStyle = "#F4EFE6";
-        ctx.font = "italic 24px Georgia, serif";
-        const words = cfg.teaser(p).split(' ');
-        let line = '', y = 340;
-        words.forEach(w => {
-          if (ctx.measureText(line + w).width > 420) { ctx.fillText(line, 380, y); line = w + ' '; y += 36; }
-          else line += w + ' ';
-        });
-        ctx.fillText(line, 380, y);
-
-        const qrImg = qrBox.querySelector('img') || qrBox.querySelector('canvas');
-        if (qrImg) {
-          ctx.fillStyle = "#F4EFE6";
-          ctx.fillRect(295, 775, 170, 170);
-          ctx.drawImage(qrImg, 300, 780, 160, 160);
-        }
-        ctx.fillStyle = "#F3D078";
-        ctx.font = "bold 17px sans-serif";
-        ctx.fillText("IMBAS QR UNTUK BUKA BALANG KUNANG LIVE ✨", 380, 985);
-        ctx.fillStyle = "#8C806E";
-        ctx.font = "14px sans-serif";
-        ctx.fillText("KASIH KIT • kasihkit.space", 380, 1020);
-
-        c.toBlob(async (blob) => {
-          const file = new File([blob], 'Balang-Live-' + p + '.png', { type: 'image/png' });
-          localStorage.setItem('kk_live_kredit', (baki - 1).toString());
-          kemasKredit();
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try { await navigator.share({ files: [file], title: 'Balang Cahaya Live', text: `Ada balang kunang-kunang khas daripada ${p}! Imbas QR pada gambar untuk lihat secara live ✨` }); } catch (e) {}
-          } else {
-            const a = document.createElement('a');
-            a.download = file.name; a.href = URL.createObjectURL(blob); a.click();
-          }
-        }, 'image/png');
-      }, 300);
+        let newIdx;
+        do { newIdx = Math.floor(Math.random() * data.quotes.length); } while (newIdx === lastIndex);
+        lastIndex = newIdx;
+        bodyEl.innerText = data.quotes[newIdx];
+        bodyEl.style.opacity = 1;
+      }, 220);
     }
-    let liveAnimId, fireflies = [], fogAlpha = 0.88, liveTema = 'birthday', liveSelesai = false;
+    
+    function closeModal() {
+      document.body.style.overflow = 'auto';
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+        let teaserAudioCtx = null, isTeaserPlaying = false, teaserTimer = null, teaserStep = 0;
+    const notaTeaser = [587.33, 659.25, 698.46, 659.25, 587.33, 523.25, 587.33];
 
-    function mulaBalangLive() {
-      const q = new URLSearchParams(window.location.search);
-      const u = q.get('u'), p = q.get('p');
-      liveTema = q.get('t') || 'birthday';
-      if (!u || !p) return;
+    function mainkanPianoTeaser() {
+      if (!isTeaserPlaying || !teaserAudioCtx) return;
+      const freq = notaTeaser[teaserStep % notaTeaser.length];
+      teaserStep++;
+      const now = teaserAudioCtx.currentTime;
+      const osc = teaserAudioCtx.createOscillator();
+      const gain = teaserAudioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.22, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+      osc.connect(gain); gain.connect(teaserAudioCtx.destination);
+      osc.start(now); osc.stop(now + 2.3);
+      teaserTimer = setTimeout(mainkanPianoTeaser, 750);
+    }
 
-      const cfg = temaConfig[liveTema] || temaConfig.birthday;
-      document.getElementById('modalLive').classList.add('active');
-      document.getElementById('tajukLive').innerText = `Balang Cahaya Daripada ${p} ✨`;
-      document.getElementById('arahanLive').innerText = cfg.arahan;
-      document.getElementById('teksUcapanLive').innerText = `“${u}”`;
-      document.getElementById('pengirimLive').innerText = `— Ikhlas daripada, ${p} 💛`;
-
-      const canvas = document.getElementById('liveJarCanvas');
-      const ctx = canvas.getContext('2d');
-      fireflies = [];
-      for (let i = 0; i < cfg.jumlah; i++) {
-        fireflies.push({
-          x: 75 + Math.random() * 160, y: 90 + Math.random() * 240,
-          vx: (Math.random() - 0.5) * 1.6, vy: (Math.random() - 0.5) * 1.6, aktif: true
-        });
+    function nyalakanPelitaTeaser() {
+      const btn = document.getElementById('teaserPelitaBtn');
+      const doa = document.getElementById('teaserDoaText');
+      if (isTeaserPlaying) {
+        isTeaserPlaying = false;
+        clearTimeout(teaserTimer);
+        btn.innerText = "🕯️ Nyalakan Pelita & Alunan Piano";
+      } else {
+        if (!teaserAudioCtx) teaserAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (teaserAudioCtx.state === 'suspended') teaserAudioCtx.resume();
+        isTeaserPlaying = true; teaserStep = 0;
+        mainkanPianoTeaser();
+        doa.style.display = 'block';
+        btn.innerText = "⏸️ Hentikan Alunan Piano";
+        triggerBungaRampai();
       }
+    }
 
-      const sentuh = (e) => {
-        if (liveSelesai) return;
-        const r = canvas.getBoundingClientRect();
-        const cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-        const cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
-
-        if (liveTema === 'konvo') {
-          fogAlpha = Math.max(0, fogAlpha - 0.04);
-          if (fogAlpha <= 0.15) dedahLive();
-        } else {
-          fireflies.forEach(f => {
-            if (f.aktif && Math.hypot(cx - f.x, cy - f.y) < 32) {
-              f.aktif = false;
-              if (navigator.vibrate) navigator.vibrate(50);
-            }
+    
+    async function sendToWhatsApp() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const promo = document.getElementById('custPromo').value.trim().toUpperCase();
+      
+      if (!name || !phone || !address) {
+        alert("Sila lengkapkan Nama, No. Telefon dan Alamat untuk semakan slot & penghantaran Kasih Kit ya ✨");
+        return;
+      }
+      
+      const btn = document.getElementById('submitOrderBtn');
+      btn.disabled = true;
+      btn.innerText = "Menghantar maklumat...";
+      
+      if (GOOGLE_SHEET_WEBHOOK_URL && !GOOGLE_SHEET_WEBHOOK_URL.includes("TAMPAL_URL")) {
+        try {
+          await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ name: name, phone: phone, address: address, promo: promo })
           });
-          const baki = fireflies.filter(f => f.aktif).length;
-          document.getElementById('arahanLive').innerText = baki > 0 ? `Tinggal ${baki} kunang-kunang lagi!` : "Semua cahaya telah dibuka ✨";
-          if (baki === 0) dedahLive();
-        }
-      };
-      canvas.onclick = sentuh;
-      canvas.ontouchmove = sentuh;
-      function loop() {
-        ctx.clearRect(0, 0, 310, 390);
-        lukisBalangAsas(ctx, 310, 390, 50, 220, 300);
-
-        fireflies.forEach(f => {
-          f.x += f.vx; f.y += f.vy;
-          if (f.x < 65 || f.x > 245) f.vx *= -1;
-          if (f.y < 75 || f.y > 335) f.vy *= -1;
-          if (f.aktif || liveSelesai) {
-            const g = ctx.createRadialGradient(f.x, f.y, 2, f.x, f.y, 22);
-            g.addColorStop(0, "#FFFBE0");
-            g.addColorStop(0.45, cfg.warna);
-            g.addColorStop(1, "rgba(0,0,0,0)");
-            ctx.fillStyle = g;
-            ctx.beginPath(); ctx.arc(f.x, f.y, 22, 0, Math.PI * 2); ctx.fill();
-          }
-        });
-
-        if (liveTema === 'konvo' && !liveSelesai && fogAlpha > 0) {
-          ctx.fillStyle = `rgba(229, 184, 92, ${fogAlpha})`;
-          ctx.fillRect(46, 57, 218, 298);
-        }
-        liveAnimId = requestAnimationFrame(loop);
+        } catch (err) {}
       }
-      loop();
+      
+      btn.disabled = false;
+      btn.innerText = "Semak Slot & Tempah di WhatsApp ✨";
+      
+      const promoText = promo ? "\nKod Diskaun: *" + promo + "*" : "";
+      const message =
+        "*SEMAKAN SLOT & TEMPAHAN KASIH KIT* ✨\n\n" +
+        "Nama: " + name + "\n" +
+        "No Tel: " + phone + "\n" +
+        "Alamat: " + address +
+        promoText + "\n\n" +
+        "_(Mohon sahkan slot & kongsikan kod QR bayaran ya ✨)_";
+      
+      const waBase = "https://" + "wa.me/";
+      window.open(waBase + SELLER_WHATSAPP + "?text=" + encodeURIComponent(message), '_blank');
     }
-
-    function dedahLive() {
-      liveSelesai = true;
-      document.getElementById('kotakUcapanLive').style.display = 'block';
-      document.getElementById('btnBukaTerus').style.display = 'none';
-      document.getElementById('btnTutupLive').style.display = 'block';
-      document.getElementById('arahanLive').innerText = "✨ Kejutan Terbuka!";
-    }
-
-    function tutupLive() {
-      cancelAnimationFrame(liveAnimId);
-      document.getElementById('modalLive').classList.remove('active');
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
-
-    window.addEventListener('DOMContentLoaded', () => { kemasKredit(); mulaBalangLive(); });
+    
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
   </script>
-</body>
-</html>
+  </body>
+  </html>
